@@ -58,6 +58,12 @@ jobs:
           echo "CRON_SECRET=ci-cron-secret" >> .env.local
           echo "INITIAL_OWNER_EMAIL=owner@ci.spuzl.test" >> .env.local
           (set -a; . ./.env.local; set +a; pnpm gen:puzzles --days 14)
+          # Daily games are off in production for now (owner, 1 Dec 2026). The Daily Five specs keep testing it here, so
+          # it is ready when it comes back: switch it on in this test database only.
+          (set -a; . ./.env.local; set +a; curl -sf -X POST "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/game_settings" \
+            -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            -H "Content-Type: application/json" -H "Prefer: resolution=merge-duplicates" \
+            -d '{"key":"dailyFive.enabled","value":true}')
           pnpm build
           # Idle connections stay open 70 s (Node's default is 5 s): the test clients reuse them, and one reused just as
           # the server closed it failed a request with ECONNRESET (r4-h owned hats, 17 Nov 2026).

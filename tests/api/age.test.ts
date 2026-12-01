@@ -187,6 +187,8 @@ describe("age: the gates follow the derived band", () => {
     await correct(kid.userId, "16-17");
     expect((await kid.api("/api/v1/me")).data.age_band).toBe("16-17");
     expect((await kid.api("/api/v1/duel/queue", { json: {} })).status).not.toBe(403);
+    // Leave the queue: a search left open lasts 10 minutes and would pair with a later file's player.
+    await kid.api("/api/v1/duel/queue", { method: "DELETE" });
     expect((await kid.api("/api/v1/friends", { json: { nickname: nick } })).status).toBe(200);
   });
 
