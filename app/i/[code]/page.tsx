@@ -45,7 +45,7 @@ export default function InvitePage({ params }: PageProps<"/i/[code]">) {
         <>
           <Spuz mood="wave" size={140} decorative />
           <h1 className="font-display text-[24px] font-black text-balance">You&apos;re invited. Pick your Spuz and you&apos;re friends.</h1>
-          <p className="text-muted max-w-[320px] text-[15px]">Free daily puzzles and games. Takes 30 seconds, no sign-up needed.</p>
+          <p className="text-muted max-w-[320px] text-[15px]">Free puzzles and games. Takes 30 seconds, no sign-up needed.</p>
           <Link href={start} className={`${cta} max-w-[360px]`} style={{ ["--btn-depth" as string]: "var(--accent-depth)" }}>
             Let&apos;s go
           </Link>

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.76.0 (1 December 2026)
+
+### Everyone
+
+- **No daily games for now:** the Daily Five is off along with the daily puzzles, so Home leads with free play and
+  nothing on the site, in search results or in AI-assistant summaries offers a daily game. Every game is still
+  there in free play and Levels. The admin can switch either back on in Game settings.
+
+### Behind the scenes
+
+- The nightly job that made daily puzzles in advance is gone, which saves server time.
+- Tests: a Quick Match search left open by the age test could pair with a later test's player; it now leaves the
+  queue.
+
 ## 1.75.1 (1 December 2026)
 
 ### Behind the scenes
