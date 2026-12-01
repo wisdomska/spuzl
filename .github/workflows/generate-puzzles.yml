@@ -1,6 +1,6 @@
 name: Generate puzzles
 
-# Manual fallback. The daily Vercel cron (/api/cron/generate) keeps the 60-day buffer full.
+# Manual only: daily games are off for now (owner, 1 Dec 2026), so no job makes puzzles in advance.
 # Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the production GitHub environment.
 on:
   workflow_dispatch:
