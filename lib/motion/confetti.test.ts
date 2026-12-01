@@ -40,8 +40,8 @@ describe("share card urls", () => {
     // Duel cards are told from one player's side, and can hide both names.
     expect(cardUrl("duel", "m1", { player: "p" })).toBe("/api/og/match/m1?p=p");
     expect(cardUrl("duel", "m1", { player: "p", anon: true, format: "square" })).toBe("/api/og/match/m1?format=square&p=p&anon=1");
-    expect(cardUrl("party", "m1", { player: "p", origin: "https://spuzl.vercel.app" })).toBe(
-      "https://spuzl.vercel.app/api/og/match/m1?p=p",
+    expect(cardUrl("party", "m1", { player: "p", origin: "https://spuzl.wisdomska.site" })).toBe(
+      "https://spuzl.wisdomska.site/api/og/match/m1?p=p",
     );
   });
 });

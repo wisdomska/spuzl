@@ -395,7 +395,7 @@ export const gamesCopy = {
   ctaNote: "No sign-up. Play as a guest.",
   ctaTitle: (game: string) => `Ready for ${game}?`,
   /** foot of the game's link preview */
-  ogFoot: "Free · no download · spuzl.vercel.app",
+  ogFoot: "Free · no download · spuzl.wisdomska.site",
   ruleTitle: "The rule",
   howTitle: (game: string) => `How to play ${game}`,
   howSteps: (g: GameMeta) => [
@@ -523,5 +523,5 @@ export const siteOgCopy = {
   alt: "SPUZL: free puzzle games in your browser",
   title: "Tiny puzzles. Big brain energy.",
   line: `${GAME_COUNT} free puzzle, word, arcade and board games. Play in your browser and duel your friends.`,
-  foot: "Free · no download · spuzl.vercel.app",
+  foot: "Free · no download · spuzl.wisdomska.site",
 } as const;

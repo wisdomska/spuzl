@@ -6,7 +6,7 @@ import { keepFocus, onboardGuest, VIEWPORTS, waitForBoard } from "./harness";
 /**
  * R2 Phase 4: re-test what the round 2 audit didn't cover, at 375 and 1280 px, with screenshots
  * (docs/qa/screens/r2/phase4/). Runs against any deployment as one guest per viewport (logged for cleanup).
- *   PW_BASE_URL=https://spuzl.vercel.app pnpm exec playwright test tests/e2e/r2-phase4.spec.ts --project=desktop-1280
+ *   PW_BASE_URL=https://spuzl.wisdomska.site pnpm exec playwright test tests/e2e/r2-phase4.spec.ts --project=desktop-1280
  */
 const DIR = "docs/qa/screens/r2/phase4";
 mkdirSync(DIR, { recursive: true });

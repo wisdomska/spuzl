@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Tells IndexNow (Bing, Yandex, Seznam, Naver...) about every page in the live sitemap, in one POST.
-// Usage: INDEXNOW_KEY=<key> node scripts/seo/indexnow.mjs [--site https://spuzl.vercel.app] [--dry-run]
+// Usage: INDEXNOW_KEY=<key> node scripts/seo/indexnow.mjs [--site https://spuzl.wisdomska.site] [--dry-run]
 //
 // The same INDEXNOW_KEY must be set on the deployment first, so https://<site>/<key>.txt answers with the key
 // (proxy.ts, lib/seo/indexnow.ts). Run it after a deploy that adds or changes public pages. docs/OPERATIONS.md.
@@ -9,7 +9,7 @@ const flag = (name) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const site = (flag("--site") || process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.vercel.app").replace(/\/+$/, "");
+const site = (flag("--site") || process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.wisdomska.site").replace(/\/+$/, "");
 const dryRun = args.includes("--dry-run");
 const key = process.env.INDEXNOW_KEY;
 

@@ -35,7 +35,7 @@ export function vapidKeys(admin: SupabaseClient) {
   return keys;
 }
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.wisdomska.site";
 
 /** Sends to every device of a player. Gone subscriptions (404, 410) are removed. Never throws. */
 export async function pushTo(admin: SupabaseClient, playerId: string, msg: PushMessage): Promise<number> {

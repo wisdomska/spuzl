@@ -2,7 +2,7 @@
 
 **SPUZL**
 
-spuzl.vercel.app, played and reviewed for frictionless play, through the
+spuzl.wisdomska.site, played and reviewed for frictionless play, through the
 eyes of players aged 13 to 35
 
 **Prepared for:** WISDOMSKA (Senya)
@@ -151,7 +151,7 @@ reach the lesson in one tap from the splash.</p></td>
 
 **3. The friction map**
 
-Every step from opening spuzl.vercel.app to starting a second puzzle, as
+Every step from opening spuzl.wisdomska.site to starting a second puzzle, as
 it happened. Green is smooth, amber is friction, red is a blocker to
 "just play".
 

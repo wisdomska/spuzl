@@ -872,7 +872,7 @@ Puzzles are generated offline by GitHub Actions and stored in Postgres; players 
 
 ### 10.3 Hosting
 
-- Vercel project and domain to be confirmed (proposal: **spuzl.vercel.app**, later a custom domain such as spuzl.app or playspuzl.com).
+- Vercel project and domain to be confirmed (proposal: **spuzl.wisdomska.site**, later a custom domain such as spuzl.app or playspuzl.com).
 
 - Supabase: two projects (production and preview) on the Free plan, with a keep-alive ping; upgrade to Pro before monetisation or above roughly 10k daily players.
 
@@ -1187,7 +1187,7 @@ The biggest risks are a broken Daily (trust), too many games diluting quality, a
 
 | \#  | Question                                                                   | Owner             |
 |-----|----------------------------------------------------------------------------|-------------------|
-| 1   | Final domain: spuzl.vercel.app now, which custom domain later?             | PO                |
+| 1   | Final domain: spuzl.wisdomska.site now, which custom domain later?             | PO                |
 | 2   | SPUZL as its own app, or a SPIL family brand (shared account)?             | PO                |
 | 3   | Rive vs Lottie for Spuz (Rive recommended for live reactions)              | Design / Frontend |
 | 4   | Daily reset at 00:00 GMT for everyone, or local midnight per region later? | PO                |

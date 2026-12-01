@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.75.0 (1 December 2026)
+
+### Everyone
+
+- **SPUZL has its own address: https://spuzl.wisdomska.site.** The old address, spuzl.vercel.app, still works and
+  takes you there, to the same page.
+- **Nobody is signed out by the move:** opening SPUZL at the old address brings your account across, guests
+  included, and opens the page you asked for.
+- Share text, share images, invite links and alerts all point to the new address.
+- **Installed SPUZL on your home screen?** It keeps working through the old address. To get the new one, open
+  https://spuzl.wisdomska.site and install it again (Settings, Add to your home screen).
+
+### Behind the scenes
+
+- Search engines and AI assistants are pointed at the new address: canonical links, the sitemap, robots.txt,
+  /llms.txt and structured data use it, and the old address answers them with permanent redirects.
+
 ## 1.74.1 (23 November 2026)
 
 ### Everyone

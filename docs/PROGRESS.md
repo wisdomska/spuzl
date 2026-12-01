@@ -27,7 +27,7 @@ Status on 31 October 2026: 1.0.0 released.
 
 ## Released
 
-1.0.0 is live at https://spuzl.vercel.app (tag `v1.0.0`, see `CHANGELOG.md`). The owner admin is bootstrapped; the set-password email went to `INITIAL_OWNER_EMAIL`.
+1.0.0 is live at https://spuzl.wisdomska.site (tag `v1.0.0`, see `CHANGELOG.md`). The owner admin is bootstrapped; the set-password email went to `INITIAL_OWNER_EMAIL`.
 
 ## Owner follow-ups
 

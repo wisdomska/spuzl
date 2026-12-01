@@ -1,6 +1,6 @@
 # QA report
 
-Release 1.0.0, tested 31 October 2026 and live at https://spuzl.vercel.app. Local runs used a production build (`pnpm build && pnpm start`) against the local Supabase stack, all on one 4-vCPU container.
+Release 1.0.0, tested 31 October 2026 and live at https://spuzl.wisdomska.site. Local runs used a production build (`pnpm build && pnpm start`) against the local Supabase stack, all on one 4-vCPU container.
 
 ## Summary
 

@@ -7,7 +7,7 @@ SPUZL runs on free tiers. This page covers the setup, what to watch, and when to
 |                  | Production                                                | Staging (preview)                                        |
 | ---------------- | --------------------------------------------------------- | -------------------------------------------------------- |
 | Branch           | `main`                                                    | `preview` (and every feature branch)                     |
-| URL              | https://spuzl.vercel.app                                  | https://spuzl-preview.vercel.app (Vercel login required) |
+| URL              | https://spuzl.wisdomska.site                              | https://spuzl-preview.vercel.app (Vercel login required) |
 | Supabase project | `spuzl-prod` (`xwpllzwnhrrhybezkbxz`, London `eu-west-2`) | `spuzl-preview` (`cbwkrkftkkdgagambmfn`, London)         |
 | Vercel functions | London (`lhr1`)                                           | London (`lhr1`)                                          |
 
@@ -50,7 +50,7 @@ Environment variables (Vercel, Production; all optional):
 
 | Variable                               | What it does                                                                                                                      |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | Canonical host for canonicals, sitemap, robots and JSON-LD. Defaults to `https://spuzl.vercel.app`.                               |
+| `NEXT_PUBLIC_SITE_URL`                 | Canonical host for canonicals, sitemap, robots and JSON-LD. Defaults to `https://spuzl.wisdomska.site`.                           |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console HTML-tag token. Defaults to the current property's token (the older `GOOGLE_SITE_VERIFICATION` also works). |
 | `NEXT_PUBLIC_BING_SITE_VERIFICATION`   | Bing Webmaster Tools `msvalidate.01` token. The tag is rendered only when set.                                                    |
 | `INDEXNOW_KEY`                         | IndexNow key (8 to 128 letters, digits or dashes). The site then serves `/<key>.txt`; unset, that path is a 404.                  |
@@ -60,12 +60,12 @@ After a deploy that adds or changes public pages:
 1. **IndexNow** (Bing, Yandex and others): `INDEXNOW_KEY=<same key as Vercel> node scripts/seo/indexnow.mjs` (add
    `--dry-run` to see the URL list first, `--site <url>` for another host). It checks the key file is live, reads
    `/sitemap.xml` and posts every URL to `https://api.indexnow.org/indexnow`. 200 or 202 means received.
-2. **Google Search Console**: Sitemaps, submit `https://spuzl.vercel.app/sitemap.xml` (once; Google re-reads it). Use
+2. **Google Search Console**: Sitemaps, submit `https://spuzl.wisdomska.site/sitemap.xml` (once; Google re-reads it). Use
    URL Inspection, Request indexing for `/`, `/games` and a few `/games/<id>` pages. Check Enhancements for FAQ and
    breadcrumb errors.
 3. **Bing Webmaster Tools**: add the site (or import it from Search Console), set `NEXT_PUBLIC_BING_SITE_VERIFICATION`,
    redeploy, verify, then submit the sitemap.
-4. Spot checks: Google's Rich Results Test on a game page; `curl -A GPTBot https://spuzl.vercel.app/` shows the landing
+4. Spot checks: Google's Rich Results Test on a game page; `curl -A GPTBot https://spuzl.wisdomska.site/` shows the landing
    page (h1 and JSON-LD), not a redirect.
 
 `robots.txt` allows everyone on public pages, names the main AI crawlers (GPTBot, OAI-SearchBot, ChatGPT-User,

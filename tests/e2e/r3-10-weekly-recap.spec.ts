@@ -48,7 +48,7 @@ const FIXTURE = {
     image: "/api/og/sample/recap",
     width: 1080,
     height: 1920,
-    text: "My week on SPUZL: 12 games cleared. Come and play: spuzl.vercel.app",
+    text: "My week on SPUZL: 12 games cleared. Come and play: spuzl.wisdomska.site",
     alt: "My week on SPUZL: 12 games cleared",
   },
 };

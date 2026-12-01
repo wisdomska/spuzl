@@ -29,7 +29,7 @@ describe("party text filter: contact details", () => {
     no("ama@mail.com", "contact");
     no("ama (at) mail . com", "contact");
     no("www.example.org", "contact");
-    no("https://spuzl.vercel.app", "contact");
+    no("https://spuzl.wisdomska.site", "contact");
     no("visit spuzl.gh", "contact");
     no("kofi dot com", "contact");
     no("find me @kofi_99", "contact");

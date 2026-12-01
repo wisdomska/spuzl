@@ -1,12 +1,12 @@
 # SPUZL launch copy
 
 Ready-to-paste text for listings and posts. Every claim here matches the live site: the FAQ on
-https://spuzl.vercel.app, `/how-to-play`, `/llms.txt` and `lib/copy/seo.ts`. If a feature changes, update this file
+https://spuzl.wisdomska.site, `/how-to-play`, `/llms.txt` and `lib/copy/seo.ts`. If a feature changes, update this file
 too.
 
 Facts to keep consistent everywhere:
 
-- Name: **SPUZL**. Link: https://spuzl.vercel.app
+- Name: **SPUZL**. Link: https://spuzl.wisdomska.site
 - Maker: Senya (https://wisdomska.site). Made in Ghana.
 - 32 free games in 4 worlds:
   - Puzzles (9): Crownfall, Dusk, Spuzdoku (6 × 6 or 9 × 9), Tripwire, Weave, Flowline, Pairup, Lost, Trotro Jam.
@@ -72,7 +72,7 @@ It's free, there are no ads, and nobody can pay to win. It's for ages 13 and up,
 
 **Gallery:**
 
-- The 1200x630 card at https://spuzl.vercel.app/opengraph-image.
+- The 1200x630 card at https://spuzl.wisdomska.site/opengraph-image.
 - Phone screenshots of:
   - the Grid (home map);
   - a Crownfall board;
@@ -86,7 +86,7 @@ It's free, there are no ads, and nobody can pay to win. It's for ages 13 and up,
 
 **Name:** SPUZL
 
-**URL:** https://spuzl.vercel.app
+**URL:** https://spuzl.wisdomska.site
 
 **License / pricing:** Free
 
@@ -130,7 +130,7 @@ so. Post from your own account, reply to comments, and space posts out.
 **Body:**
 Maker here. SPUZL has logic grids, word games, quick arcade runs, and board games like oware, chess and ludo. Play
 as a guest, duel a friend on the same puzzle, or race up to 8 phones in a Party room.
-https://spuzl.vercel.app
+https://spuzl.wisdomska.site
 
 ### r/puzzles (check the self-promotion rules first)
 
@@ -140,7 +140,7 @@ https://spuzl.vercel.app
 Hi all, maker here. SPUZL is a free web app with logic puzzles (Crownfall is a crown-placing grid like Queens,
 plus Spuzdoku, Dusk, Weave and more), word games and board games. There are no ads and nothing to buy that helps you
 win. Every puzzle can be played any time.
-https://spuzl.vercel.app
+https://spuzl.wisdomska.site
 
 I'd love feedback on which puzzles feel too easy or too hard.
 
@@ -152,7 +152,7 @@ I'd love feedback on which puzzles feel too easy or too hard.
 Hi everyone. I made SPUZL, a free web app with 32 short games: puzzles, word games, quick arcade games, and board
 games like oware, draughts, chess and ludo. It runs in the browser on any phone, with no download and no ads. You
 can duel a friend or race up to 8 phones in a Party room.
-https://spuzl.vercel.app
+https://spuzl.wisdomska.site
 
 ---
 
@@ -160,14 +160,14 @@ https://spuzl.vercel.app
 
 **Short:**
 32 free puzzle games in your browser: logic grids, word games, oware, chess, ludo and more. Duel your friends, no
-download, no ads. https://spuzl.vercel.app
+download, no ads. https://spuzl.wisdomska.site
 
 **Game link (swap the game):**
-Can you beat me at Crownfall? Free puzzle on SPUZL, no download: https://spuzl.vercel.app/games/crownfall
+Can you beat me at Crownfall? Free puzzle on SPUZL, no download: https://spuzl.wisdomska.site/games/crownfall
 
 **Longer (LinkedIn):**
 I built SPUZL, a free puzzle games app that runs in the browser: 32 short games across logic puzzles, word games,
 quick arcade runs and the board games I grew up with, like oware, draughts and ludo. You can play as a guest, duel
 a friend on the same puzzle, or race up to 8 phones in a Party room. It has no ads, nothing to buy that helps you
 win, and every clear is checked on the server so the leaderboards stay fair. Made in Ghana:
-https://spuzl.vercel.app
+https://spuzl.wisdomska.site

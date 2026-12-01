@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { INVITE_TARGETS, inviteHref } from "./targets";
 
 describe("invite share targets", () => {
-  const url = "https://spuzl.vercel.app/i/ABC123";
+  const url = "https://spuzl.wisdomska.site/i/ABC123";
   it("offers more than WhatsApp, each with an address", () => {
     expect(INVITE_TARGETS.map((t) => t.id)).toEqual(
       expect.arrayContaining(["whatsapp", "snapchat", "instagram", "telegram", "sms", "email"]),

@@ -274,7 +274,7 @@ export interface ShareRow {
  *   🟦🟦🟦🟦⬜ Crownfall 1:12
  *   🟩🟩🟩⬜⬜ Remix 0:48
  *   ⬛⬛⬛⬛⬛ Echo missed
- *   spuzl.vercel.app/daily
+ *   spuzl.wisdomska.site/daily
  */
 export function shareGrid(i: { date: string; score: number; rows: readonly ShareRow[]; url?: string }): string {
   const lines = [T.shareHead(dailyNumber(i.date), i.score, MAX_SCORE)];

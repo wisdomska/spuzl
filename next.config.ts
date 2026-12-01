@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // SPUZL moved to spuzl.wisdomska.site (lib/auth/move.ts). Pages move in proxy.ts (it hands the session over); the
+  // files crawlers read first, which the proxy never sees, move here.
+  async redirects() {
+    return ["/robots.txt", "/sitemap.xml", "/llms.txt", "/llms-full.txt"].map((source) => ({
+      source,
+      has: [{ type: "host" as const, value: "spuzl.vercel.app" }],
+      destination: `https://spuzl.wisdomska.site${source}`,
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

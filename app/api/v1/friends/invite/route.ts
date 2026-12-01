@@ -3,7 +3,7 @@ import { makeCode } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.vercel.app";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.wisdomska.site";
 
 /** GET /api/v1/friends/invite: your personal invite code and link (created on first use). */
 export const GET = handle(async () => {

@@ -2,7 +2,7 @@
 
 32 puzzle, word, arcade and classic board games across 4 worlds (Puzzles, Words & Quiz, Arcade, Board Games) ("The Grid"; the live list is `GAMES` in `lib/catalog.ts`, retired games keep their code, and `lib/catalog.test.ts` keeps this count in step), with Spuz the mascot, endless free play and Levels, the Daily Five, live Duels, Party rooms, Board Bay (chess, draughts, oware, ludo and Four Up with friends or against Spuzl), leagues and crews.
 
-Production: https://spuzl.vercel.app · Admin: https://spuzl.vercel.app/admin
+Production: https://spuzl.wisdomska.site · Admin: https://spuzl.wisdomska.site/admin
 
 ## Stack
 

@@ -22,7 +22,7 @@ const base: ChallengeCardInput = {
   senderMs: 72_400,
   hints: 0,
   mistakes: 0,
-  domain: "spuzl.vercel.app",
+  domain: "spuzl.wisdomska.site",
 };
 
 describe("challengeCard", () => {
@@ -37,7 +37,7 @@ describe("challengeCard", () => {
       spuz: "#FF8A3D",
       hat: "crown",
       mood: "wave",
-      link: "spuzl.vercel.app/c/K7QX2M",
+      link: "spuzl.wisdomska.site/c/K7QX2M",
       nickname: "Ama_K",
     });
     expect(c.bg).toBe(worldCardColours("logic").bg);

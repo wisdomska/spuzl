@@ -252,7 +252,7 @@ describe("Daily Five share grid", () => {
   const grid = shareGrid({
     date: "2026-11-06",
     score: 845,
-    url: "spuzl.vercel.app/daily",
+    url: "spuzl.wisdomska.site/daily",
     rows: [
       { world: "logic", name: "Crownfall", state: "cleared", timeMs: 72_000, points: 200 },
       { world: "word", name: "Remix", state: "cleared", timeMs: 48_500, points: 120 },
@@ -269,7 +269,7 @@ describe("Daily Five share grid", () => {
       "⬛⬛⬛⬛⬛ Echo missed",
       "🟫🟫⬜⬜⬜ Four Up 1:05",
       "⬛⬛⬛⬛⬛ Weave in review",
-      "spuzl.vercel.app/daily",
+      "spuzl.wisdomska.site/daily",
     ]);
   });
   it("links back to today's Daily Five by default and never carries an answer", () => {

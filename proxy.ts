@@ -4,6 +4,8 @@ import { MERGED_WORLDS, isLiveWorld, type WorldId } from "@/lib/catalog";
 import { ADMIN_COOKIE } from "@/lib/admin/session";
 import { hasSessionCookie, isDocumentRequest } from "@/lib/auth/session-cookie";
 import { indexNowKeyResponse } from "@/lib/seo/indexnow";
+import { MOVED_FROM_HOSTS, PRODUCTION_ORIGIN } from "@/lib/seo/site";
+import { hostOf, movingCookies, sealHandoff } from "@/lib/auth/move";
 
 /** A path no route matches: rewriting to it renders the not-found page with a real 404 status. */
 const NOT_FOUND_PATH = "/__not-found";
@@ -11,6 +13,8 @@ const NOT_FOUND_PATH = "/__not-found";
 /** Refreshes the Supabase session cookie on navigation so Server Components see a valid player. Signed-out "/" shows About. */
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  // SPUZL's old address (lib/auth/move.ts): page loads move to the new one, keeping the player signed in.
+  if (MOVED_FROM_HOSTS.includes(hostOf(request.headers.get("host"))) && isDocumentRequest(request)) return moveToNewHome(request);
   // IndexNow ownership file (/<INDEXNOW_KEY>.txt) for Bing and Yandex; a 404 like any unknown file when unset.
   const keyFile = indexNowKeyResponse(path, process.env.INDEXNOW_KEY);
   if (keyFile) return keyFile;
@@ -73,6 +77,24 @@ export async function proxy(request: NextRequest) {
     await admin.auth.getUser();
   }
   return response;
+}
+
+/**
+ * A page load at an old address: the same path on PRODUCTION_ORIGIN. Visitors and crawlers get a permanent redirect;
+ * a player with a session cookie goes to /handoff with the session sealed after the # (lib/auth/move.ts), so they
+ * arrive signed in.
+ */
+async function moveToNewHome(request: NextRequest) {
+  const next = `${request.nextUrl.pathname}${request.nextUrl.search}`;
+  const cookies = movingCookies(request.cookies.getAll());
+  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (cookies.length && secret) {
+    const sealed = await sealHandoff({ cookies, next, at: Date.now() }, secret);
+    const res = NextResponse.redirect(new URL(`/handoff#${sealed}`, PRODUCTION_ORIGIN), 302);
+    res.headers.set("cache-control", "no-store");
+    return res;
+  }
+  return NextResponse.redirect(new URL(next, PRODUCTION_ORIGIN), 308);
 }
 
 /**

@@ -2,12 +2,24 @@ import type { Metadata } from "next";
 import { siteOgCopy } from "@/lib/copy/seo";
 
 /**
+ * SPUZL's home on the web (owner, 1 Dec 2026: "give it the spuzl.wisdomska.site domain"). Every fallback for the site's
+ * address reads this, so it is written once.
+ */
+export const PRODUCTION_ORIGIN = "https://spuzl.wisdomska.site";
+
+/**
+ * Addresses SPUZL used before: page loads there move to PRODUCTION_ORIGIN (proxy.ts), with a permanent redirect for
+ * visitors and crawlers, and the session handed over for signed-in players and guests (lib/auth/move.ts).
+ */
+export const MOVED_FROM_HOSTS: readonly string[] = ["spuzl.vercel.app"];
+
+/**
  * The public address search engines and AI crawlers should use. NEXT_PUBLIC_SITE_URL wins (preview deployments set
  * their own); production falls back to the live domain. No trailing slash.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.vercel.app").replace(/\/+$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_ORIGIN).replace(/\/+$/, "");
 
-/** An absolute URL on this site for a path ("/games/crownfall" → "https://spuzl.vercel.app/games/crownfall"). */
+/** An absolute URL on this site for a path ("/games/crownfall" → "https://spuzl.wisdomska.site/games/crownfall"). */
 export const absoluteUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
 
 /** The site's default share image (app/opengraph-image.tsx). */

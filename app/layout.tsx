@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 /**
  * Search Console ownership tags. Google: NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION (or the older GOOGLE_SITE_VERIFICATION),
- * else the live property's public HTML tag (https://spuzl.vercel.app). Bing Webmaster Tools: msvalidate.01 from
+ * else the HTML tag first issued for the old address (spuzl.vercel.app), served on every address SPUZL answers on. Bing Webmaster Tools: msvalidate.01 from
  * NEXT_PUBLIC_BING_SITE_VERIFICATION, rendered only when set.
  */
 function siteVerification(): Metadata["verification"] {

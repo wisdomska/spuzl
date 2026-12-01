@@ -2,7 +2,7 @@
 
 **SPUZL**
 
-spuzl.vercel.app, replayed one week later and reviewed for frictionless
+spuzl.wisdomska.site, replayed one week later and reviewed for frictionless
 play, through the eyes of players aged 13 to 35
 
 **Prepared for:** WISDOMSKA (Senya)

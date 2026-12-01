@@ -9,7 +9,7 @@ import { ordinal, type StatusCardModel, type StatusStat } from "./card-model";
  *   SPUZL #214 · Crownfall · 1:12 🔥12
  *   🟩🟩🟩🟩🟩
  *   🟩🟩🟨🟩🟩
- *   spuzl.vercel.app
+ *   spuzl.wisdomska.site
  *
  * The effort grid is the solve time cut into ten equal slices, five per row: 🟩 clean, 🟨 hint used,
  * 🟥 slip (a mistake or death; it outranks a hint in the same slice), ⬛ not reached. It shows effort,
@@ -19,9 +19,9 @@ import { ordinal, type StatusCardModel, type StatusStat } from "./card-model";
 /** The address printed on share text and cards: the live site's host (spuzl.gg never resolved). */
 export const SHARE_DOMAIN = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.vercel.app").host;
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.wisdomska.site").host;
   } catch {
-    return "spuzl.vercel.app";
+    return "spuzl.wisdomska.site";
   }
 })();
 
@@ -176,7 +176,7 @@ export function partyShareText(p: PartyShare): string {
  *   SPUZL · Kofi · Solver II
  *   Lv 15 · 🔥 12 days · 17 of 32 games tried
  *   Favourite world: Puzzles
- *   spuzl.vercel.app
+ *   spuzl.wisdomska.site
  */
 export function statusShareText(m: StatusCardModel): string {
   const by = (id: StatusStat["id"]) => m.stats.find((s) => s.id === id)?.value;

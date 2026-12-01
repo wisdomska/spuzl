@@ -49,7 +49,7 @@ export interface ChallengeCardInput {
   /** the clear's hints and slips (the story card's effort line) */
   hints: number;
   mistakes: number;
-  /** where the card is printed: the share domain (spuzl.vercel.app) */
+  /** where the card is printed: the share domain (spuzl.wisdomska.site) */
   domain: string;
 }
 
@@ -73,7 +73,7 @@ export interface ChallengeCardModel {
   line: string;
   /** "Beat me" */
   dare: string;
-  /** spuzl.vercel.app/c/K7QX2M */
+  /** spuzl.wisdomska.site/c/K7QX2M */
   link: string;
   alt: string;
 }
@@ -123,5 +123,5 @@ export const SAMPLE_CHALLENGE: ChallengeCardModel = challengeCard({
   senderMs: 72_000,
   hints: 0,
   mistakes: 0,
-  domain: "spuzl.vercel.app",
+  domain: "spuzl.wisdomska.site",
 });

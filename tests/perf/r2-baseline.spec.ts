@@ -11,7 +11,7 @@
  * playable board for a brand-new guest (the 30-second lesson; since R2-08 also with the landing demo solved first).
  *
  * Runs against any deployment (production by default for the baseline):
- *   PW_BASE_URL=https://spuzl.vercel.app RUNS=10 PERF_LABEL=r2-baseline \
+ *   PW_BASE_URL=https://spuzl.wisdomska.site RUNS=10 PERF_LABEL=r2-baseline \
  *     pnpm exec playwright test tests/perf/r2-baseline.spec.ts --project=perf
  * Writes docs/qa/perf-<label>.json. Every guest it creates is listed in .qa/guests.txt (QA_GUEST_LOG) so the
  * cleanup step (scripts/qa/delete-test-guests.mjs) can remove them afterwards.
