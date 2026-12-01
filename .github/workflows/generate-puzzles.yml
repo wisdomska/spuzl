@@ -1,7 +1,7 @@
 name: Generate puzzles
 
 # Manual fallback. The daily Vercel cron (/api/cron/generate) keeps the 60-day buffer full.
-# Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the production and preview GitHub environments.
+# Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in the production GitHub environment.
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        target: [production, preview]
+        target: [production]
     environment: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v7

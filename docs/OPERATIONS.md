@@ -4,12 +4,14 @@ SPUZL runs on free tiers. This page covers the setup, what to watch, and when to
 
 ## Environments
 
-|                  | Production                                                | Staging (preview)                                        |
-| ---------------- | --------------------------------------------------------- | -------------------------------------------------------- |
-| Branch           | `main`                                                    | `preview` (and every feature branch)                     |
-| URL              | https://spuzl.wisdomska.site                              | https://spuzl-preview.vercel.app (Vercel login required) |
-| Supabase project | `spuzl-prod` (`xwpllzwnhrrhybezkbxz`, London `eu-west-2`) | `spuzl-preview` (`cbwkrkftkkdgagambmfn`, London)         |
-| Vercel functions | London (`lhr1`)                                           | London (`lhr1`)                                          |
+|                  | Production                                                |
+| ---------------- | --------------------------------------------------------- |
+| Branch           | `main` (the only branch; Vercel builds nothing else)      |
+| URL              | https://spuzl.wisdomska.site                              |
+| Supabase project | `spuzl-prod` (`xwpllzwnhrrhybezkbxz`, London `eu-west-2`) |
+| Vercel functions | London (`lhr1`)                                           |
+
+There is no staging site (owner decision 2026-12-01): all of the owner's apps share one Vercel CPU allowance, so tests run on a local copy in CI instead. The old staging database `spuzl-preview` (`cbwkrkftkkdgagambmfn`) is no longer used by any deployment.
 
 Environment variables live in Vercel (Project → Settings → Environment Variables), split by Production and Preview: Supabase URL and keys, `CRON_SECRET`, `INITIAL_OWNER_EMAIL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_REALTIME_TRANSPORT`. Recommended: `SHARE_CARD_SECRET` (signs status share card links; see below), `GUESS_REF_SECRET` (encrypts content-game puzzle tokens; see below). Optional: `NEXT_PUBLIC_SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY`. Each feature switches off cleanly when its key is missing.
 
@@ -84,12 +86,11 @@ ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot and others) 
 
 This build environment cannot change GitHub repository settings, so set these once in the GitHub web UI:
 
-1. **Branch protection** (Settings → Branches → Add rule) for `main` and for `preview`:
-   - Require a pull request before merging (0 approvals is fine for a solo owner).
+1. **Branch protection** (optional, Settings → Branches → Add rule) for `main`:
    - Require status checks to pass: `Typecheck, lint, format, unit`, `Database (pgTAP) and API integration`, `Build and bundle budget`, `Authorship`. Tick "Require branches to be up to date".
    - Require linear history. Do not allow force pushes or deletions.
 2. **Merge button** (Settings → General → Pull Requests): allow squash merging only, and tick "Automatically delete head branches".
-3. **Secrets for the manual puzzle workflow** (optional): create environments `production` and `preview` (Settings → Environments), each with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The daily Vercel cron already keeps the buffer full, so this is only a fallback.
+3. **Secrets for the manual puzzle workflow** (optional): create the environment `production` (Settings → Environments) with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The daily Vercel cron already keeps the buffer full, so this is only a fallback.
 4. **PR descriptions**: PRs opened from the build environment get an automatic tool footer appended. Delete that line from the description before merging (the `Authorship` check fails until you do).
 
 ## Rotating credentials

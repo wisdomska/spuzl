@@ -53,7 +53,7 @@ docs/         SRS, decisions, progress, operations, QA report
 
 ## Deploy flow
 
-Work on `feat/*`, `fix/*` or `chore/*`, open a PR into `preview` (staging), verify the preview deploy, then open a PR from `preview` into `main` (production). Both branches are protected and squash-merged.
+There is one branch, `main`. Commit and push to it; Vercel builds `main` only and there is no staging site. CI and the nightly suite test the game on a local copy inside the job.
 
 ## Environment variables
 
