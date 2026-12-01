@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.75.1 (1 December 2026)
+
+### Behind the scenes
+
+- Search engines and AI assistants can tie SPUZL to its maker: the site's structured data links to the SPUZL case study
+  on wisdomska.site, which now links back to https://spuzl.wisdomska.site.
+
 ## 1.75.0 (1 December 2026)
 
 ### Everyone

@@ -36,7 +36,8 @@ export const organization = (): Thing => ({
   alternateName: [...ALT_NAMES],
   url: absoluteUrl("/"),
   logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png"), width: 192, height: 192 },
-  sameAs: [aboutCopy.creditUrl],
+  // The maker's site and its SPUZL case study (both on wisdomska.site, the parent of SPUZL's own address).
+  sameAs: [aboutCopy.creditUrl, `${aboutCopy.creditUrl}/work/spuzl`],
   founder: MAKER_REF,
   // Designed and developed in Ghana (aboutCopy.made, the about page and llms.txt). Played everywhere, so no areaServed.
   foundingLocation: { "@type": "Place", name: "Ghana", address: { "@type": "PostalAddress", addressCountry: "GH" } },
