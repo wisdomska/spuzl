@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { daysSince, duration, exactTime, timeAgo } from "@/lib/admin/people-format";
@@ -80,14 +81,17 @@ export function ModerationQueue({ canWrite }: { canWrite: boolean }) {
     { keepPrevious: true },
   );
   const selected = q.data?.rows.find((r) => r.id === sel) ?? q.data?.rows[0] ?? null;
-  // Open on the first tab with something waiting (the header count adds up all four tabs), once per visit.
+  // Open on the first tab with something waiting (the header count adds up all four tabs), once per visit, unless
+  // the link named a tab (?tab=flagged from a notification or the Daily Five page): that one opens even when empty.
   // Adjusted during render (React's pattern for state derived from the first response), not in an effect.
+  const sp = useSearchParams();
+  const [askedTab] = useState(() => sp.has("tab"));
   const [picked, setPicked] = useState(false);
   const counts = q.data?.counts;
   if (!picked && counts) {
     setPicked(true);
     const first = TABS.find((t) => counts[t] > 0);
-    if (counts[tab] === 0 && first) {
+    if (counts[tab] === 0 && first && !askedTab) {
       setFilters({ tab: first });
       setSel(null);
     }
