@@ -33,8 +33,10 @@ export const REPORT_REASONS = [
 ] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number]["id"];
 
-/** Online if seen in the last 2 minutes (the client heartbeats every 60 s while visible). */
-export const ONLINE_WINDOW_MS = 2 * 60_000;
+/** How often the client heartbeats while visible (every request wakes a server function, so not too often). */
+export const PRESENCE_BEAT_MS = 2 * 60_000;
+/** Online if seen in the last 5 minutes: two missed beats and some slack, and the same window as the admin's "players now". */
+export const ONLINE_WINDOW_MS = 5 * 60_000;
 
 export interface Presence {
   online: boolean;

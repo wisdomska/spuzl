@@ -102,6 +102,9 @@ export function useMe(enabled = true) {
     queryKey: ["me"],
     enabled,
     retry: false,
+    // Every change to the profile invalidates ["me"] on purpose, so a mount need not refetch it. Each request
+    // wakes a server function (owner request 2026-12-02: keep CPU inside the free tier).
+    staleTime: 5 * 60_000,
     queryFn: async () => {
       try {
         // optional=1: no session or no profile yet answers null (first run) without a 401 in the console
@@ -136,8 +139,16 @@ export function fetchToday(maxAgeMs = 15_000): Promise<Today> {
   return todayInFlight;
 }
 
+/** Up to 5 minutes, but never past the next GMT midnight, when today's puzzles change. */
+export function todayStaleMs(now: number = Date.now()): number {
+  const midnight = new Date(now);
+  midnight.setUTCHours(24, 0, 0, 0);
+  return Math.max(0, Math.min(5 * 60_000, midnight.getTime() - now));
+}
+
 export function useToday() {
-  return useQuery({ queryKey: ["today"], queryFn: () => fetchToday(0), staleTime: 15_000 });
+  // Finishing a puzzle invalidates ["today"]; otherwise it only changes at the GMT day rollover.
+  return useQuery({ queryKey: ["today"], queryFn: () => fetchToday(0), staleTime: () => todayStaleMs() });
 }
 
 export interface StartRes {

@@ -50,7 +50,7 @@ Facts checked against the code on 6 Nov 2026 (release 1.33.0).
 4. **Route** `app/play/[game]/page.tsx`: `requireSessionPage` (JWT check only) and `getGameSettings()` (twice,
    30 s in-memory cache). `loading.tsx` shows `ShellSkeleton`. No server data hydration on this route.
 5. **Client** `components/play/PlayScreen.tsx`: `useMe` (`/api/v1/me?optional=1`), `usePresence` (POST
-   `/api/v1/presence`, then every 60 s), `useToday` (staleTime 15 s), `useGameSettings` (`/api/v1/settings/game`,
+   `/api/v1/presence`, then every 2 min; online for 5 min), `useToday` (staleTime up to 5 min, never past GMT midnight), `useGameSettings` (`/api/v1/settings/game`,
    5 min), `useLearnedSync`, then once `me` is in: guided play (`GET /api/v1/guided/<id>`) or `begin()` (primed
    attempt or `startAttempt`). `useTapToBoard` reports `tap_to_board` to `/api/v1/metrics`.
 6. **Board** chunk: `next/dynamic` with `ssr: false` per game (`games/board-registry.tsx`), inside

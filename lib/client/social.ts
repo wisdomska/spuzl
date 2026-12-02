@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient, type QueryKey } from "@tanstack/react-query";
 import { api } from "./api";
 import { noteAlertsTrigger } from "@/lib/prompts/alerts";
-import type { Reaction } from "@/lib/social";
+import { PRESENCE_BEAT_MS, type Reaction } from "@/lib/social";
 import type { Scope } from "@/lib/meta";
 import type { Zone } from "@/lib/leagues";
 
@@ -378,7 +378,7 @@ export function usePresence(enabled: boolean, playing: string | null = null) {
       if (document.visibilityState === "visible") api("/api/v1/presence", { json: { playing } }).catch(() => {});
     };
     beat();
-    const t = setInterval(beat, 60_000);
+    const t = setInterval(beat, PRESENCE_BEAT_MS);
     document.addEventListener("visibilitychange", beat);
     return () => {
       clearInterval(t);
