@@ -93,9 +93,9 @@ describe("nothing retired or renamed is claimed", () => {
 });
 
 describe("switches the admin can turn off are only claimed while on", () => {
-  it("defaults: Daily Five, score races, Party TV and challenges on; Draw It and Two Truths off", () => {
+  it("defaults: score races, Party TV and challenges on; Daily Five, Draw It and Two Truths off", () => {
     expect(flagsOf()).toEqual({
-      dailyFive: true,
+      dailyFive: false,
       scoreRaces: true,
       partyTv: true,
       challenges: true,

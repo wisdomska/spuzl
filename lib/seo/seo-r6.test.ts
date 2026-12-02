@@ -9,9 +9,10 @@ import { videoGame, webApplication } from "./jsonld";
 
 /** Owner, 12 Nov 2026: SEO and GEO carry everything shipped since 1.42.0. */
 describe("SEO and GEO refresh (R6)", () => {
-  it("the FAQ answers Daily Five, playing with friends at today's party size, and accessibility", () => {
+  it("the FAQ answers playing with friends at today's party size and accessibility; no Daily Five while it is off", () => {
     const qs = SITE_FAQ.map((x) => x.q);
-    expect(qs).toContain("What is the Daily Five?");
+    // Daily games are off by default (owner, 1 Dec 2026), so nothing public offers them.
+    expect(qs).not.toContain("What is the Daily Five?");
     expect(qs).toContain("Can I play with a keyboard or a screen reader?");
     const friends = SITE_FAQ.find((x) => x.q === "Can I play with friends?")!.a;
     expect(friends).toContain(`up to ${PARTY_MAX} players`);
@@ -23,7 +24,7 @@ describe("SEO and GEO refresh (R6)", () => {
     const txt = llmsFullTxt();
     expect(txt).toContain("## Features");
     for (const f of FEATURES) expect(txt).toContain(`- ${f}`);
-    expect(txt).toMatch(/Daily Five/);
+    expect(txt).not.toMatch(/Daily Five/);
     expect(txt).toMatch(/Ghost Races/);
   });
 

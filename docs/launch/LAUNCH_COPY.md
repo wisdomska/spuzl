@@ -25,7 +25,6 @@ Facts to keep consistent everywhere:
   - Party: a room code, up to 8 phones racing at once.
   - Board games against a friend or the bot.
   - Weekly leagues of 30 players.
-  - The Daily Five: five quick games a day.
 - Ages 13 and older. For 13 to 15:
   - quick preset chat only;
   - friends by invite link or QR code;
@@ -64,8 +63,7 @@ There are 32 games in four worlds:
 - **Arcade:** quick runs like Gotcha, Echo and Dash.
 - **Board Games:** chess, draughts, oware, ludo and Four Up against a friend or the bot, and Dara against the bot.
 
-Duel a friend on the same puzzle, best of three, or open a Party room and race up to 8 phones at once. The Daily
-Five gives you five quick games a day.
+Duel a friend on the same puzzle, best of three, or open a Party room and race up to 8 phones at once.
 
 It's free, there are no ads, and nobody can pay to win. It's for ages 13 and up, with extra protections for 13 to
 15 year olds. I'd love to hear which game you keep coming back to.
@@ -96,7 +94,7 @@ It's free, there are no ads, and nobody can pay to win. It's for ages 13 and up,
 
 **Alternative to:** NYT Games, Puzzmo, LinkedIn Games, Simon Tatham's Portable Puzzle Collection
 
-**Tags:** puzzle, logic-puzzle, word-game, board-game, browser-game, no-ads, daily-puzzle, multiplayer
+**Tags:** puzzle, logic-puzzle, word-game, board-game, browser-game, no-ads, multiplayer
 
 **Short description:**
 32 free puzzle, word, arcade and board games in your browser. Duel friends, no download, no ads.
@@ -110,7 +108,7 @@ SPUZL is a free web app with 32 short games in four worlds:
 - **Board Games:** chess, draughts, oware, ludo and Four Up against a friend or the bot, and Dara against the bot.
 
 Play as a guest in any browser, or add it to your home screen and it opens like an app. Duel a friend on the same
-puzzle, best of three. Race up to 8 phones in a Party room, or play the Daily Five. Every clear is checked on the
+puzzle, best of three. Race up to 8 phones in a Party room. Every clear is checked on the
 server, so the leaderboards and weekly leagues stay fair.
 
 Unlike most puzzle apps there is nothing to download, no ads, and nothing to buy that helps you win. For ages 13

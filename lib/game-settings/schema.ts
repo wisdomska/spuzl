@@ -90,8 +90,9 @@ export const SETTINGS = {
     group: FIVE,
     label: "Daily Five",
     help: "Five quick puzzles a day, the same for everyone.",
+    // Off by default (owner, 1 Dec 2026: "remove the idea of daily games for now, we barely have 10 active users").
     more: "One game per world plus a bonus. Off: hidden on Home and refused.",
-    default: true,
+    default: false,
   },
   "dailyFive.resetHour": {
     kind: "int",

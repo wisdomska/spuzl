@@ -19,8 +19,8 @@ describe("game settings schema", () => {
     expect(validateSetting("dailyFive.difficulty", 1)).toMatch(/one of/);
     expect(validateSetting("dailyFive.resetHour", 24)).toMatch(/between 0 and 23/);
   });
-  it("ships the Daily Five on, resetting at midnight GMT, on easy", () => {
-    expect(DEFAULTS["dailyFive.enabled"]).toBe(true);
+  it("ships the Daily Five off (owner, 1 Dec 2026: no daily games for now), resetting at midnight GMT, on easy", () => {
+    expect(DEFAULTS["dailyFive.enabled"]).toBe(false);
     expect(DEFAULTS["dailyFive.resetHour"]).toBe(0);
     expect(DEFAULTS["dailyFive.difficulty"]).toBe("easy");
   });
