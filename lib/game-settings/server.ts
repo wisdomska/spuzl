@@ -1,5 +1,6 @@
 import "server-only";
 import { connection } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { DEFAULT_SWITCH, gameState, openGame, type GameMeta, type GameSwitch } from "@/lib/catalog";
 import { switchFromRows, type GameStateRow } from "@/lib/game-state";
@@ -21,16 +22,12 @@ const TTL_MS = Number(process.env.SETTINGS_CACHE_MS ?? (process.env.NODE_ENV ===
 export async function getGameSettings(): Promise<GameSettings> {
   try {
     await connection();
-  } catch {
+  } catch (e) {
+    // A prerender stopping here (Cache Components) must reach Next.js, not be swallowed into a cached read.
+    unstable_rethrow(e);
     /* outside a request (scripts, tests, cron helpers): nothing to opt out of */
   }
   return readSettings();
-}
-
-/** Settings straight from the database, with no per-instance cache (no clock read): for cached page shells. */
-export async function readSettingsUncached(): Promise<GameSettings> {
-  const [stored, games] = await Promise.all([readStored(), readGameSwitch()]);
-  return { ...stored, ...games };
 }
 
 async function readSettings(): Promise<GameSettings> {

@@ -11,7 +11,6 @@ import {
   solveSeeded,
   VIEWPORTS,
   waitForBoard,
-  refreshShell,
 } from "./harness";
 
 /**
@@ -37,7 +36,6 @@ const shot = (page: Page, name: string, w: number) => page.screenshot({ path: `d
 
 async function setLab(ids: string[]) {
   const { error } = await admin().from("game_settings").upsert({ key: KEY, value: ids }, { onConflict: "key" });
-  await refreshShell();
   if (error) throw error;
 }
 
@@ -49,7 +47,6 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   if (before === undefined) await admin().from("game_settings").delete().eq("key", KEY);
   else await setLab(before as string[]);
-  await refreshShell();
 });
 
 test.describe.configure({ mode: "serial" });

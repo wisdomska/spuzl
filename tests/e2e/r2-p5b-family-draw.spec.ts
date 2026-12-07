@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
 import { admin } from "../api/helpers";
-import { birthFor, keepFocus, logGuest, onboardGuest, pickMonth, testSignIn, VIEWPORTS, type Age, refreshShell } from "./harness";
+import { birthFor, keepFocus, logGuest, onboardGuest, pickMonth, testSignIn, VIEWPORTS, type Age } from "./harness";
 import { uniq } from "../api/helpers";
 
 /**
@@ -19,7 +19,6 @@ const shot = (page: Page, name: string, w: number) => page.screenshot({ path: `d
 
 async function setFamily(on: boolean) {
   const { error } = await admin().from("game_settings").upsert({ key: KEY, value: on }, { onConflict: "key" });
-  await refreshShell();
   if (error) throw error;
 }
 
@@ -68,7 +67,6 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   if (before === undefined) await admin().from("game_settings").delete().eq("key", KEY);
   else await setFamily(before as boolean);
-  await refreshShell();
 });
 
 test.describe.configure({ mode: "serial" });

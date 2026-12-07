@@ -41,7 +41,14 @@ export function isActive(pathname: string, href: string) {
 
 /** Mobile bottom nav: 80 px, 5 items, active lime (global chrome is always lime). */
 export function BottomNav() {
-  const pathname = usePathname();
+  return <BottomNavView pathname={usePathname()} />;
+}
+
+/**
+ * The bar for a given path. With "" no tab is lit: the prerendered page shell of a screen whose address isn't known
+ * at build time (/crews/<id>, /u/<name>) uses it until the address is, and those screens light no tab anyway.
+ */
+export function BottomNavView({ pathname }: { pathname: string }) {
   const intent = useQuietTabPrefetch();
   return (
     <nav
@@ -72,7 +79,11 @@ export function BottomNav() {
 
 /** Desktop ≥ 1024: 88 px left rail. */
 export function DesktopRail() {
-  const pathname = usePathname();
+  return <DesktopRailView pathname={usePathname()} />;
+}
+
+/** The rail for a given path ("": no tab lit, see BottomNavView). */
+export function DesktopRailView({ pathname }: { pathname: string }) {
   const router = useRouter();
   const intent = (href: string) => () => router.prefetch(href);
   return (

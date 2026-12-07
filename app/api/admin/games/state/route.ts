@@ -1,4 +1,3 @@
-import { refreshShellSeed } from "@/lib/game-settings/shell";
 import { z } from "zod";
 import { ApiError, body, handle, ok } from "@/lib/api/server";
 import { audit, requireAdmin } from "@/lib/admin/auth";
@@ -75,8 +74,6 @@ export const PATCH = handle(async (req: Request) => {
 
   invalidateGameSettings();
   invalidateGamesMeta();
-  // The prerendered page shells carry settings and game meta: rebuild them with the change (lib/game-settings/shell).
-  refreshShellSeed();
   const after = await getGameSettings();
   // Lists of games on the public pages (game pages, games index, How to play, llms.txt, sitemap) follow at once.
   if (p.state !== undefined || p.versus !== undefined) revalidatePublicCopy();

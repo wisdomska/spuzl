@@ -1,4 +1,3 @@
-import { refreshShellSeed } from "@/lib/game-settings/shell";
 import { z } from "zod";
 import { ApiError, body, handle, ok } from "@/lib/api/server";
 import { audit, requireAdmin } from "@/lib/admin/auth";
@@ -126,8 +125,6 @@ async function apply(ctx: Awaited<ReturnType<typeof requireAdmin>>, id: string, 
   const { error } = await ctx.db.from("games").update(patch).eq("id", id);
   if (error) throw error;
   invalidateGamesMeta();
-  // The prerendered page shells carry settings and game meta: rebuild them with the change (lib/game-settings/shell).
-  refreshShellSeed();
   // R4-10: the public game pages, How to play and llms.txt show the copy; rebuild them on their next visit.
   if (r.rule !== undefined || r.blurb !== undefined) revalidatePublicCopy();
   await audit(ctx, "game_meta.update", `game:${id}`, { before, after: patch });
