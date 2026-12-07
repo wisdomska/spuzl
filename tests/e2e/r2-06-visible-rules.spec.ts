@@ -11,7 +11,8 @@ import { duelVsBot, keepFocus, onboardGuest, openTestBoard, partyRoom, tapCell, 
  * Screenshots: docs/qa/screens/r2/r2-06-<name>-<375|1280>.png. The live-mode tests need a server with a database.
  */
 const shot = (page: Page, name: string, w: number) => page.screenshot({ path: `docs/qa/screens/r2/r2-06-${name}-${w}.png` });
-const rule = (page: Page) => page.locator("[data-shell-rule]");
+// What the player sees: a streamed page can briefly hold a hidden copy while React reveals it.
+const rule = (page: Page) => page.locator("[data-shell-rule]:visible");
 const CROWNFALL = GAME_BY_ID.crownfall.rule;
 
 for (const [label, vp] of Object.entries(VIEWPORTS)) {

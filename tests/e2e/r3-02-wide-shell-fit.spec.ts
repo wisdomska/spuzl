@@ -46,7 +46,7 @@ for (const vp of SCREENS) {
 
           // Protect: one header timer, the R2-06 rule up before the first move, the hint count on the Hint button.
           await expect(page.getByRole("timer")).toHaveCount(1);
-          await expect(page.locator("[data-shell-rule]")).toHaveText(GAME_BY_ID[id].rule);
+          await expect(page.locator("[data-shell-rule]:visible")).toHaveText(GAME_BY_ID[id].rule);
           const hint = page.getByRole("button", { name: /^Hint\b/ });
           if (await hint.count()) {
             await expect(hint.first()).toBeVisible();
