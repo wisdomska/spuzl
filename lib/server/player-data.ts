@@ -137,7 +137,10 @@ export async function loadMe(user: User, player: PlayerRow, admin: SupabaseClien
 export async function loadToday(user: User | null, admin: SupabaseClient = supabaseAdmin()): Promise<Today> {
   const date = todayGmt();
   const status: Record<string, { state: "new" | "in_progress" | "cleared"; timeMs?: number }> = {};
-  if (user) {
+  const settings = await getGameSettings();
+  // While Dailies are off (owner, 1 Dec 2026) no Daily can be started, so there is nothing to look up: one query
+  // fewer on every Home load and /today call.
+  if (user && settings["features.dailies"]) {
     const { data } = await admin
       .from("attempts")
       .select("game_id, status, time_ms, first_move_at")
@@ -149,7 +152,6 @@ export async function loadToday(user: User | null, admin: SupabaseClient = supab
       status[a.game_id] =
         a.status === "cleared" ? { state: "cleared", timeMs: a.time_ms } : a.first_move_at ? { state: "in_progress" } : { state: "new" };
   }
-  const settings = await getGameSettings();
   return {
     signedIn: !!user,
     dailies: settings["features.dailies"],
