@@ -2,8 +2,6 @@ import { handle, ok, requirePlayer } from "@/lib/api/server";
 import { getGameSettings } from "@/lib/game-settings/server";
 import { isStarter } from "@/lib/gamification/cosmetics";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/shop: the catalogue with your inventory, wallet, Freezes held and hint packs.
  * Starter items come first and show the live `shop.starterPrice` (the same price /shop/buy charges).

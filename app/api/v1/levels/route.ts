@@ -1,8 +1,6 @@
 import { ApiError, handle, ok, requirePlayer } from "@/lib/api/server";
 import { isLadderGame, levelCount, nextLevel, POOL_LADDERS, SEEDED_LADDERS } from "@/lib/game/levels";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/levels: the player's level ladder progress.
  * - no query: `{ games: { [game]: { top, next, levels } } }` for every ladder game (game cards).

@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
@@ -14,7 +15,6 @@ export const metadata = publicMetadata({ path: T.indexPath, title: T.index.title
 /** Lists only the guides served now (Games page state); rebuilt with them. */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 const H2 = "font-display text-[24px] leading-tight font-black tracking-[-0.02em] sm:text-[28px]";
 
@@ -41,6 +41,8 @@ function Cards({ pages }: { pages: readonly TopicPage[] }) {
 
 /** Every guide and game list in one place (crawlable index, linked from the footers and the game pages). */
 export default async function GuidesIndex() {
+  "use cache";
+  cacheLife("days");
   const lab = await servedGameSwitch();
   const topics = publicTopics(lab, "topic");
   const guides = publicTopics(lab, "guide");

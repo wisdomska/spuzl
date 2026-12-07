@@ -1,3 +1,4 @@
+import { refreshShellSeed } from "@/lib/game-settings/shell";
 import { z } from "zod";
 import { ApiError, body, handle, ok } from "@/lib/api/server";
 import { audit, requireAdmin } from "@/lib/admin/auth";
@@ -48,6 +49,8 @@ export const PUT = handle(async (req: Request) => {
   invalidateGameSettings();
   // A switch the public pages describe (Daily Five, score races, Party TV, challenges, Draw It) rebuilds them now.
   if ((PUBLIC_FLAG_KEYS as readonly string[]).includes(key)) revalidatePublicCopy();
+  // The prerendered page shells carry settings and game meta: rebuild them with the change (lib/game-settings/shell).
+  refreshShellSeed();
   await audit(ctx, "setting.update", `setting:${key}`, { before: before?.value ?? null, after: value });
   return ok({ key, value });
 });

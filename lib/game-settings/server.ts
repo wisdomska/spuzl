@@ -27,6 +27,12 @@ export async function getGameSettings(): Promise<GameSettings> {
   return readSettings();
 }
 
+/** Settings straight from the database, with no per-instance cache (no clock read): for cached page shells. */
+export async function readSettingsUncached(): Promise<GameSettings> {
+  const [stored, games] = await Promise.all([readStored(), readGameSwitch()]);
+  return { ...stored, ...games };
+}
+
 async function readSettings(): Promise<GameSettings> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.value;
   const [stored, games] = await Promise.all([readStored(), readGameSwitch()]);

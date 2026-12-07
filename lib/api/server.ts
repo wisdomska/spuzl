@@ -1,5 +1,5 @@
 import "server-only";
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import type { ZodType } from "zod";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { currentUser } from "@/lib/supabase/server";
@@ -22,6 +22,9 @@ export const ok = <T>(data: T, init?: ResponseInit) => NextResponse.json(data, i
 /** Wraps a route handler: maps ApiError and Zod errors to JSON, hides internals. */
 export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
   return async (...args: A): Promise<Response> => {
+    // Every API answer is made per request (Cache Components would otherwise prerender a GET that reads no request
+    // data). Outside the try: during a build it throws to stop prerendering, and the catch must not swallow that.
+    await connection();
     try {
       if (!hasSupabase()) throw new ApiError(503, "backend_offline");
       return await fn(...args);

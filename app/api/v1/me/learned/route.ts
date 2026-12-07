@@ -2,8 +2,6 @@ import { z } from "zod";
 import { ApiError, body, handle, ok, rateLimit, requirePlayer } from "@/lib/api/server";
 import { playableGame } from "@/lib/catalog";
 
-export const dynamic = "force-dynamic";
-
 /** One game, or a device's whole list when it first syncs to the account. */
 const Learned = z.object({ games: z.array(z.string().min(2).max(24)).min(1).max(100) });
 

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { refreshShell } from "./harness";
 import { admin } from "../api/helpers";
 
 /** The offline Daily pack only runs while Dailies are on: switch them on for this file, then restore. */
@@ -7,10 +8,12 @@ const setDailies = (value: unknown) => admin().from("game_settings").upsert({ ke
 test.beforeAll(async () => {
   dailiesBefore = (await admin().from("game_settings").select("value").eq("key", "features.dailies").maybeSingle()).data?.value;
   await setDailies(true);
+  await refreshShell();
 });
 test.afterAll(async () => {
   if (dailiesBefore === undefined) await admin().from("game_settings").delete().eq("key", "features.dailies");
   else await setDailies(dailiesBefore);
+  await refreshShell();
 });
 
 /**

@@ -4,8 +4,6 @@ import { cancelBayQueue, joinBayQueue, pollBayQueue } from "@/lib/multiplayer/se
 import { requireLivePlay } from "@/lib/multiplayer/server/liveGate";
 import { bayLive } from "@/lib/copy/bay-live";
 
-export const dynamic = "force-dynamic";
-
 // Any string here: the server answers an unknown or retired game (Flip) with 400 not_board_game.
 const Join = z.object({
   game: z.string().min(2).max(24),

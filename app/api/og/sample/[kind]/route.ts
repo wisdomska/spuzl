@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { SAMPLE_CARDS, SAMPLE_STATUS, type CardKind } from "@/lib/share/card-model";
 import { SAMPLE_CHALLENGE } from "@/lib/share/challenge-card";
 import { SAMPLE_RECAP } from "@/lib/share/recap-card";
@@ -5,6 +6,8 @@ import { notFoundImage, parseCardQuery, renderCard, renderChallengeCard, renderR
 
 /** GET /api/og/sample/:kind: the design's sample cards, for visual parity checks. Hidden in production. */
 export async function GET(req: Request, ctx: RouteContext<"/api/og/sample/[kind]">) {
+  // Made per request, as before Cache Components.
+  await connection();
   if (process.env.VERCEL_ENV === "production" && process.env.ENABLE_DEV_ROUTES !== "1") return notFoundImage();
   const { kind } = await ctx.params;
   const { format, scale } = parseCardQuery(req.url);

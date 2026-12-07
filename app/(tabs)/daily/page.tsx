@@ -7,8 +7,6 @@ import { loadDailyFive } from "@/lib/daily-five/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { dailyFiveCopy as T } from "@/lib/copy/daily-five";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = { title: T.pageTitle, description: T.pageIntro };
 
 /**

@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
@@ -23,20 +24,20 @@ import { topicsForGame } from "@/lib/seo/topics";
  * One static page per game that is On (Games page state; one In testing or Off is a 404, rebuilt at once when the admin
  * changes it). Retired and unknown ids are a real 404.
  */
-export const dynamicParams = false;
 /**
  * R4-10: the admin's rule and card copy (Library page) reach this page. Rebuilt at most daily, and at once after a
  * copy change (the admin route revalidates it), so the page stays a fast cached file.
  */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/games/[id]">): Promise<Metadata> {
+  "use cache";
+  cacheLife("days");
   const { id } = await params;
   const pg = publicGame(id, await servedGameSwitch());
   if (!pg) return {};
@@ -50,6 +51,8 @@ const CTA =
 const H2 = "font-display text-[24px] leading-tight font-black tracking-[-0.02em] sm:text-[28px]";
 
 export default async function GamePage({ params }: PageProps<"/games/[id]">) {
+  "use cache";
+  cacheLife("days");
   const { id } = await params;
   const lab = await servedGameSwitch();
   const pg = publicGame(id, lab);

@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { body, handle, ok, rateLimit, requirePlayer } from "@/lib/api/server";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/push/prefs: the player's alert switches (Settings > Alerts). No stored row means the defaults
  * (streak reminders on). They only matter while alerts are on for a device (POST /api/v1/push).

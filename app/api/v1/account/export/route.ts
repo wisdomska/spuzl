@@ -1,8 +1,6 @@
 import { handle, rateLimit, requireUser } from "@/lib/api/server";
 import { joinRequestsForExport } from "@/lib/multiplayer/server/joinRequests";
 
-export const dynamic = "force-dynamic";
-
 /** Tables keyed by player and the column that holds the player's id. */
 const OWNED: [string, string][] = [
   ["streaks", "player_id"],

@@ -2,8 +2,6 @@ import { z } from "zod";
 import { body, handle, ok, rateLimit, requirePlayer, ApiError } from "@/lib/api/server";
 import { vapidKeys } from "@/lib/push/server";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/push: the public key a device subscribes with, or null when push is not set up. */
 export const GET = handle(async () => {
   const { admin } = await requirePlayer();

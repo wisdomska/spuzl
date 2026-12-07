@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { afterSignIn } from "@/lib/server/after-sign-in";
 
@@ -7,6 +7,8 @@ import { afterSignIn } from "@/lib/server/after-sign-in";
  * account (same user id, so progress stays), then sends the player back to `next` (same-origin paths only).
  */
 export async function GET(req: Request) {
+  // Made per request, as before Cache Components.
+  await connection();
   const url = new URL(req.url);
   const code = url.searchParams.get("code");
   const raw = url.searchParams.get("next") ?? "/settings";

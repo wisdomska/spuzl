@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
@@ -36,7 +37,6 @@ export const metadata: Metadata = publicMetadata({ path: "/", ...seoMeta.landing
  */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 const PRIMARY =
   "press bg-accent text-on-accent flex h-14 items-center justify-center gap-2 rounded-full px-7 text-[17px] font-bold shadow-[0_5px_0_var(--accent-depth)]";
@@ -49,6 +49,8 @@ const H2 = "font-display text-[32px] leading-[1.05] font-black tracking-[-0.03em
  * it does and links the privacy policy without a login, as Google's OAuth branding review requires.
  */
 export default async function Landing() {
+  "use cache";
+  cacheLife("days");
   const sw = await servedGameSwitch();
   const counts = publicCounts(sw);
   const C = T.counted(counts.games, counts.worlds);

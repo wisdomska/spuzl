@@ -5,8 +5,6 @@ import { LAUNCH_DATE } from "@/lib/format";
 import { SCOPES, topPercent } from "@/lib/meta";
 import { isUnder16 } from "@/lib/social";
 
-export const dynamic = "force-dynamic";
-
 const Query = z.object({
   scope: z.enum(SCOPES).default("friends"),
   date: z

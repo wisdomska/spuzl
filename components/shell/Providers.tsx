@@ -6,7 +6,7 @@ import { hasLogic } from "@/games/logic-ids";
 import type { Me } from "@/lib/client/api";
 import type { GameSettings } from "@/lib/game-settings/schema";
 import { MusicDirector } from "./MusicDirector";
-import { useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useSettings, hapticsEnabled, musicEnabled, prefersReducedMotion } from "@/lib/settings/store";
@@ -26,7 +26,6 @@ export function Providers({ children }: { children: ReactNode }) {
   );
   const settings = useSettings();
   const { hydrate, hydrated } = settings;
-  useNavTracker();
   useEffect(() => {
     // R2-07: no early attempt for a game whose practice round comes first (the account and settings from the cache).
     setPrimeGate((game) => {
@@ -86,12 +85,24 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion={reduce ? "always" : "never"}>
         {children}
         <HapticFallback />
-        <MusicDirector />
-        <PromptHost />
-        <Inbox />
-        <TapSkeleton />
-        <ShieldThanks />
+        {/* These read the address (usePathname), which a prerendered page shell (Cache Components) doesn't know for
+            a route like /bay/[matchId]. None of them paints anything on first load, so they wait for it in a boundary
+            that shows nothing: the shell stays static and the screen is the same. */}
+        <Suspense fallback={null}>
+          <NavTracker />
+          <MusicDirector />
+          <PromptHost />
+          <Inbox />
+          <TapSkeleton />
+          <ShieldThanks />
+        </Suspense>
       </MotionConfig>
     </QueryClientProvider>
   );
+}
+
+/** Records where this page load started and later in-app navigations (lib/client/nav), for Back links. */
+function NavTracker() {
+  useNavTracker();
+  return null;
 }

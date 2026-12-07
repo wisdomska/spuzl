@@ -1,6 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "../api/helpers";
-import { expectOneTimer, keepFocus, onboardGuest, openTestBoard, playSeeded, solveSeeded, VIEWPORTS, waitForBoard } from "./harness";
+import {
+  expectOneTimer,
+  keepFocus,
+  onboardGuest,
+  openTestBoard,
+  playSeeded,
+  solveSeeded,
+  VIEWPORTS,
+  waitForBoard,
+  refreshShell,
+} from "./harness";
 
 /**
  * R2-P5 part B: Two Truths and a Lie, an all-ages game (id twotruths), live since it graduated from the lab on 11 Nov
@@ -15,6 +25,7 @@ const shot = (page: Page, name: string, w: number) => page.screenshot({ path: `d
 
 async function setLab(ids: string[]) {
   const { error } = await admin().from("game_settings").upsert({ key: KEY, value: ids }, { onConflict: "key" });
+  await refreshShell();
   if (error) throw error;
 }
 
@@ -26,6 +37,7 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   if (before === undefined) await admin().from("game_settings").delete().eq("key", KEY);
   else await setLab(before as string[]);
+  await refreshShell();
 });
 
 test.describe.configure({ mode: "serial" });

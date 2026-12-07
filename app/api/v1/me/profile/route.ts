@@ -2,8 +2,6 @@ import { z } from "zod";
 import { handle, ok, requirePlayer, todayGmt } from "@/lib/api/server";
 import { badgeOverview, gameStats, worldRanks } from "@/lib/meta/server";
 
-export const dynamic = "force-dynamic";
-
 const Month = z
   .string()
   .regex(/^\d{4}-(0[1-9]|1[0-2])$/)

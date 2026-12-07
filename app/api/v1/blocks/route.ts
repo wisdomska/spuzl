@@ -2,8 +2,6 @@ import { z } from "zod";
 import { ApiError, body, handle, ok, rateLimit, requirePlayer } from "@/lib/api/server";
 import { blockPlayer, cards } from "@/lib/social/server";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/blocks: players you blocked (Settings, Privacy). */
 export const GET = handle(async () => {
   const { admin, player } = await requirePlayer();

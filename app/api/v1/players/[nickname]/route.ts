@@ -4,8 +4,6 @@ import { presenceFor } from "@/lib/social";
 import { gameStats } from "@/lib/meta/server";
 import { tierMeta, weekStartOf } from "@/lib/leagues";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/players/:nickname: another player's public profile.
  * Under-16s show nickname and avatar only. Presence and head-to-head only between friends.

@@ -64,6 +64,16 @@ export function birthFor(age: Age, today = new Date()): { year: number; month: n
  * Playwright clears at the start of each run). */
 export const GUEST_LOG = process.env.QA_GUEST_LOG ?? ".qa/guests.txt";
 
+/**
+ * After a test changes game settings straight in the database: the next page shell carries the change at once (the
+ * shell's settings are cached, lib/game-settings/shell). The admin console does this itself.
+ */
+export async function refreshShell() {
+  const base = process.env.PW_BASE_URL ?? "http://localhost:3000";
+  const r = await fetch(`${base}/api/dev/refresh-shell`, { method: "POST" });
+  if (!r.ok) throw new Error(`refresh-shell: ${r.status} (start the server with ENABLE_DEV_ROUTES=1)`);
+}
+
 /** Appends the signed-in guest's id to GUEST_LOG. */
 export async function logGuest(page: Page) {
   const id = await page

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "../api/helpers";
-import { onboardGuest, tapCell, VIEWPORTS, waitForBoard } from "./harness";
+import { onboardGuest, tapCell, VIEWPORTS, waitForBoard, refreshShell } from "./harness";
 import { solve, type CrownfallPuzzle } from "@/games/crownfall/logic";
 
 /**
@@ -15,10 +15,12 @@ let before: unknown;
 test.beforeAll(async () => {
   before = (await admin().from("game_settings").select("value").eq("key", KEY).maybeSingle()).data?.value;
   await admin().from("game_settings").upsert({ key: KEY, value: 1 }, { onConflict: "key" });
+  await refreshShell();
 });
 test.afterAll(async () => {
   if (before === undefined) await admin().from("game_settings").delete().eq("key", KEY);
   else await admin().from("game_settings").upsert({ key: KEY, value: before }, { onConflict: "key" });
+  await refreshShell();
 });
 
 async function clearFreeCrownfall(page: Page) {

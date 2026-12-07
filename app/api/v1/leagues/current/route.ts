@@ -14,8 +14,6 @@ import {
 import { chooseLeague, type LeagueCandidate } from "@/lib/leagues/grouping";
 import { getGameSettings } from "@/lib/game-settings/server";
 
-export const dynamic = "force-dynamic";
-
 interface MemberRow {
   player_id: string;
   points: number;

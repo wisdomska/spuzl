@@ -4,8 +4,6 @@ import { blockedIds, cards, friendshipBetween } from "@/lib/social/server";
 import { canRequestByUsername, isUnder16, presenceFor } from "@/lib/social";
 import { effectiveBand } from "@/lib/age";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/friends: accepted friends with presence, incoming and outgoing requests. */
 export const GET = handle(async () => {
   const { admin, player } = await requirePlayer();

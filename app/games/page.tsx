@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { playerWorlds } from "@/lib/catalog";
@@ -18,6 +19,8 @@ import { publicTopics } from "@/lib/seo/topics";
 
 /** The title counts the games that are On (Games page state); rebuilt with the page. */
 export async function generateMetadata() {
+  "use cache";
+  cacheLife("days");
   return publicMetadata({ path: "/games", ...seoMeta.gamesFor(publicCounts(await servedGameSwitch()).games) });
 }
 /**
@@ -26,13 +29,14 @@ export async function generateMetadata() {
  */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 /**
  * The crawlable game catalogue: every game players can open, grouped by world, each linking to its own page. Static.
  * R6: the worlds are tabs (components/seo/WorldTabs), with every world's games still in the server HTML.
  */
 export default async function GamesIndex() {
+  "use cache";
+  cacheLife("days");
   const copy = await servedCopy();
   const lab = await servedGameSwitch();
   const counts = publicCounts(lab);

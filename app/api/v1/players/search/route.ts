@@ -3,8 +3,6 @@ import { blockedIds } from "@/lib/social/server";
 import { canRequestByUsername, isUnder16 } from "@/lib/social";
 import { effectiveBand } from "@/lib/age";
 
-export const dynamic = "force-dynamic";
-
 type Row = {
   id: string;
   nickname: string;

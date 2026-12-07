@@ -1,9 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { getGameSettings } from "@/lib/game-settings/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { runStreakNudge } from "@/lib/alerts/streak-nudge.server";
 
-export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
@@ -13,6 +12,8 @@ export const maxDuration = 60;
  * at most once per player per GMT day, and logs each run that had candidates (audit action cron.streak_nudge).
  */
 export async function GET(req: Request) {
+  // Made per request, as before Cache Components.
+  await connection();
   if (!process.env.CRON_SECRET || req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }

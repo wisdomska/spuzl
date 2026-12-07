@@ -1,10 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 import { getGameSettings } from "@/lib/game-settings/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { fillSchedule } from "@/lib/game/schedule";
 import { fillFive } from "@/lib/daily-five/server";
 
-export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
@@ -13,6 +12,8 @@ export const maxDuration = 60;
  * Vercel sends `Authorization: Bearer $CRON_SECRET`; anything else is rejected.
  */
 export async function GET(req: Request) {
+  // Made per request, as before Cache Components.
+  await connection();
   if (!process.env.CRON_SECRET || req.headers.get("authorization") !== `Bearer ${process.env.CRON_SECRET}`) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
