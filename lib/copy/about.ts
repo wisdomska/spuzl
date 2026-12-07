@@ -86,7 +86,7 @@ export const aboutCopy = {
     body: "SPIL is our party game app: ten games you play on your own phones. Friends join with a code. Free in your browser.",
     cta: "Play SPIL",
     newTab: "(opens in a new tab)",
-    url: "https://spil-party.vercel.app",
+    url: "https://spil.wisdomska.site",
   },
   ctaTitle: "Your first puzzle takes 30 seconds.",
   ctaBody: "No sign-up, no download.",

@@ -7,7 +7,7 @@ describe("about copy: SPIL sister app card", () => {
   it("mirrors SPIL's own compact card for SPUZL: eyebrow, question, one line and an https link", () => {
     expect(S.eyebrow).toBe("From the same studio");
     expect(S.title).toBe("Prefer party games?");
-    expect(S.url).toBe("https://spil-party.vercel.app");
+    expect(S.url).toBe("https://spil.wisdomska.site");
     expect(S.cta).toBe("Play SPIL");
     expect(S.newTab).toBe("(opens in a new tab)");
   });

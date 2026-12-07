@@ -14,7 +14,7 @@ SPUZL is a free, mobile-first web app of 45 daily puzzle and skill games across 
 | Document       | Software Requirements Specification      |
 | Version        | 1.0 draft                                |
 | Owner          | Product Owner: WISDOMSKA (SENYA)         |
-| Sister product | SPIL (party game, spil-party.vercel.app) |
+| Sister product | SPIL (party game, spil.wisdomska.site) |
 | Status         | Draft for team review                    |
 
 ### 1.2 Purpose
