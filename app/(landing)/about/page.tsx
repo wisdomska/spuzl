@@ -31,10 +31,12 @@ import { publicTopics } from "@/lib/seo/topics";
  */
 export const metadata: Metadata = publicMetadata({ path: "/", ...seoMeta.landing });
 /**
- * Games page state: the games, worlds and counts on the page follow the games that are On. Rebuilt at most hourly, and
+ * Games page state: the games, worlds and counts on the page follow the games that are On. Rebuilt at most daily, and
  * at once after an admin changes a game's state (lib/seo/revalidate), so the page stays a fast cached file.
  */
-export const revalidate = 3600;
+// Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
+// server CPU low (owner request 2026-12-07). Was hourly.
+export const revalidate = 86400;
 
 const PRIMARY =
   "press bg-accent text-on-accent flex h-14 items-center justify-center gap-2 rounded-full px-7 text-[17px] font-bold shadow-[0_5px_0_var(--accent-depth)]";

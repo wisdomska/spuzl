@@ -8,11 +8,13 @@ import { GUIDE_SLUGS, topicPage } from "@/lib/seo/topics";
 
 /**
  * Guides and comparisons (/guides/<slug>, lib/seo/topics.ts): one static page per slug, with only the games that are
- * On. A guide whose game is not On is a 404; unknown slugs are a real 404. Rebuilt at most hourly, and at once after
+ * On. A guide whose game is not On is a 404; unknown slugs are a real 404. Rebuilt at most daily, and at once after
  * an admin changes a game's state or copy (lib/seo/revalidate).
  */
 export const dynamicParams = false;
-export const revalidate = 3600;
+// Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
+// server CPU low (owner request 2026-12-07). Was hourly.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return GUIDE_SLUGS.map((slug) => ({ slug }));

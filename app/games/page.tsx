@@ -21,10 +21,12 @@ export async function generateMetadata() {
   return publicMetadata({ path: "/games", ...seoMeta.gamesFor(publicCounts(await servedGameSwitch()).games) });
 }
 /**
- * R4-10: the admin's rule and card copy (Library page) reach this page. Rebuilt at most hourly, and at once after a
+ * R4-10: the admin's rule and card copy (Library page) reach this page. Rebuilt at most daily, and at once after a
  * copy change (the admin route revalidates it), so the page stays a fast cached file.
  */
-export const revalidate = 3600;
+// Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
+// server CPU low (owner request 2026-12-07). Was hourly.
+export const revalidate = 86400;
 
 /**
  * The crawlable game catalogue: every game players can open, grouped by world, each linking to its own page. Static.

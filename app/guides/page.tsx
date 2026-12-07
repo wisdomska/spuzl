@@ -12,7 +12,9 @@ import { publicTopics, type TopicPage } from "@/lib/seo/topics";
 
 export const metadata = publicMetadata({ path: T.indexPath, title: T.index.title, description: T.index.description });
 /** Lists only the guides served now (Games page state); rebuilt with them. */
-export const revalidate = 3600;
+// Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
+// server CPU low (owner request 2026-12-07). Was hourly.
+export const revalidate = 86400;
 
 const H2 = "font-display text-[24px] leading-tight font-black tracking-[-0.02em] sm:text-[28px]";
 

@@ -10,8 +10,10 @@ import { servedGameSwitch } from "@/lib/game-settings/server";
 export const alt = "A SPUZL game: its name, world and rule";
 export const size = SEO_CARD_SIZE;
 export const contentType = "image/png";
-/** R4-10: the rule on the card is the admin's (Library page); rebuilt at most hourly or after a copy change. */
-export const revalidate = 3600;
+/** R4-10: the rule on the card is the admin's (Library page); rebuilt at most daily or at once after a copy change. */
+// Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
+// server CPU low (owner request 2026-12-07). Was hourly.
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));

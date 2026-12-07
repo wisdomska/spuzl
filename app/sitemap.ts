@@ -6,7 +6,9 @@ import { servedGameSwitch } from "@/lib/game-settings/server";
  * The sitemap (lib/seo/sitemap.ts), with the games that are On. Rebuilt hourly and at once after the admin changes a
  * game's state on the Games page (lib/seo/revalidate).
  */
-export const revalidate = 3600;
+// Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
+// server CPU low (owner request 2026-12-07). Was hourly.
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return sitemapEntries(await servedGameSwitch());
