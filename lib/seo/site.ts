@@ -11,7 +11,11 @@ export const PRODUCTION_ORIGIN = "https://spuzl.wisdomska.site";
  * Addresses SPUZL used before: page loads there move to PRODUCTION_ORIGIN (proxy.ts), with a permanent redirect for
  * visitors and crawlers, and the session handed over for signed-in players and guests (lib/auth/move.ts).
  */
-export const MOVED_FROM_HOSTS: readonly string[] = ["spuzl.vercel.app"];
+export const MOVED_FROM_HOSTS: readonly string[] = [
+  "spuzl.vercel.app",
+  // The hosting account's own address since 7 Dec 2026: one public address only, for players and search engines.
+  "spuzl-chi.vercel.app",
+];
 
 /**
  * The public address search engines and AI crawlers should use. NEXT_PUBLIC_SITE_URL wins (preview deployments set

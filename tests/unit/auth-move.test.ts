@@ -6,7 +6,7 @@ import { MOVED_FROM_HOSTS, PRODUCTION_ORIGIN, SITE_URL } from "@/lib/seo/site";
 describe("moving to spuzl.wisdomska.site", () => {
   it("the new address is home; the old one is only moved from", () => {
     expect(PRODUCTION_ORIGIN).toBe("https://spuzl.wisdomska.site");
-    expect(MOVED_FROM_HOSTS).toEqual(["spuzl.vercel.app"]);
+    expect(MOVED_FROM_HOSTS).toEqual(["spuzl.vercel.app", "spuzl-chi.vercel.app"]);
     if (!process.env.NEXT_PUBLIC_SITE_URL) expect(SITE_URL).toBe(PRODUCTION_ORIGIN);
   });
 
