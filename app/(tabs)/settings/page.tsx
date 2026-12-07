@@ -552,7 +552,8 @@ function AccountSheet({ open, onClose, onDelete }: { open: boolean; onClose: () 
     await supabaseBrowser().auth.signOut();
     await clearOfflineUserData();
     qc.clear();
-    router.replace("/intro");
+    // A full load: nothing of this player's screens (kept mounted for Back under Cache Components) stays behind.
+    location.replace("/intro");
   };
 
   return (
@@ -678,7 +679,6 @@ function AccountSheet({ open, onClose, onDelete }: { open: boolean; onClose: () 
 
 function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const me = useMe();
-  const router = useRouter();
   const qc = useQueryClient();
   const [confirm, setConfirm] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -697,7 +697,7 @@ function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
         /* storage blocked */
       }
       qc.clear();
-      router.replace("/intro");
+      location.replace("/intro");
     } catch (e) {
       setErr(e instanceof HttpError && e.message !== e.code ? e.message : "That didn't go through. Nothing was deleted.");
       setBusy(false);

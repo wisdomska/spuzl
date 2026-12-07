@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Dialog } from "radix-ui";
 import { useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
@@ -328,7 +328,6 @@ function NavLink({
 }
 
 function Account({ role, email }: { role: Role; email: string | null }) {
-  const router = useRouter();
   // One row (who, role, sign out) so the whole grouped menu fits a laptop screen without scrolling.
   return (
     <div className="border-line flex items-center gap-2 border-t px-1 pt-2.5">
@@ -343,7 +342,9 @@ function Account({ role, email }: { role: Role; email: string | null }) {
         type="button"
         onClick={async () => {
           await adminSignOut();
-          router.replace("/admin/login");
+          // A full load, not a client navigation: nothing of the console (kept mounted for Back under Cache
+          // Components) stays in the page after signing out.
+          location.replace("/admin/login");
         }}
         aria-label={S.signOut}
         title={S.signOut}
