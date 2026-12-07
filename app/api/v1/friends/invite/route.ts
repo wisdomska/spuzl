@@ -1,8 +1,6 @@
 import { handle, ok, requirePlayer } from "@/lib/api/server";
 import { makeCode } from "@/lib/social";
 
-export const dynamic = "force-dynamic";
-
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://spuzl.wisdomska.site";
 
 /** GET /api/v1/friends/invite: your personal invite code and link (created on first use). */

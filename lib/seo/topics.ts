@@ -65,27 +65,9 @@ export interface TopicPage {
   related: string[];
 }
 
-/** List pages, then guides; the order of the /guides index and the sitemap. */
-export const TOPIC_SLUGS = [
-  "free-puzzle-games-in-browser",
-  "logic-puzzles",
-  "sudoku-online",
-  "word-games",
-  "trivia-quiz-games",
-  "arcade-games",
-  "board-games-online",
-  "two-player-games",
-  "party-games",
-  "games-vs-computer",
-] as const;
-export const GUIDE_SLUGS = [
-  "play-oware-online",
-  "made-in-ghana",
-  "oware-vs-mancala",
-  "sudoku-6x6-vs-9x9",
-  "ludo-online-4-players",
-  "quick-games-for-short-breaks",
-] as const;
+// The slug lists live in ./slugs (no imports), so the proxy can 404 unknown slugs without loading this module.
+export { GUIDE_SLUGS, TOPIC_SLUGS } from "./slugs";
+import { GUIDE_SLUGS, TOPIC_SLUGS } from "./slugs";
 
 export const topicPath = (kind: TopicKind, slug: string) => `/${kind === "topic" ? "topics" : "guides"}/${slug}`;
 const kindOfSlug = (slug: string): TopicKind | undefined =>

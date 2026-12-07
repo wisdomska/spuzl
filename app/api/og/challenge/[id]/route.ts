@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hasSupabase } from "@/lib/supabase/env";
 import { notFoundImage, parseCardQuery, renderChallengeCard } from "@/lib/og/render";
@@ -11,6 +12,8 @@ import { getGameSettings } from "@/lib/game-settings/server";
  * unknown or expired code, and while the admin setting "features.challenges" is off.
  */
 export async function GET(req: Request, ctx: RouteContext<"/api/og/challenge/[id]">): Promise<Response> {
+  // Made per request, as before Cache Components.
+  await connection();
   const { id } = await ctx.params;
   if (!hasSupabase()) return notFoundImage();
   try {

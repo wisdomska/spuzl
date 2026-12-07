@@ -3,8 +3,6 @@ import { ApiError, body, handle, ok, rateLimit, requirePlayer } from "@/lib/api/
 import { makeCode } from "@/lib/social";
 import { crewNameProblem } from "@/lib/social/crews";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/crews: your crew, if any. */
 export const GET = handle(async () => {
   const { admin, player } = await requirePlayer();

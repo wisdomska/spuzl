@@ -2,8 +2,6 @@ import { handle, ok, requirePlayer } from "@/lib/api/server";
 import { blockedIds, cards, friendIds } from "@/lib/social/server";
 import { REACTIONS, type Reaction } from "@/lib/social";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/feed: your and your friends' recent activity with preset reaction counts. */
 export const GET = handle(async (req: Request) => {
   const { admin, player } = await requirePlayer();

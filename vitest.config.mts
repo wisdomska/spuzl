@@ -7,6 +7,7 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname, ".") } },
   test: {
     environment: "node",
+    setupFiles: ["./tests/unit/next-cache-setup.ts"],
     include: ["games/**/*.test.ts", "lib/**/*.test.ts", "tests/unit/**/*.test.{ts,tsx}"],
     // Puzzle generators with uniqueness proofs (Market Run, Killer Sums, Trotro Jam) run slower under coverage in CI.
     testTimeout: 60_000,

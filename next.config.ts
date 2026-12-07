@@ -12,6 +12,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Static page shells (Next.js 16): a link prefetch gets the prerendered shell instead of a server render, the
+  // largest share of server CPU (owner, 7 Dec 2026: "optimize every single aspect").
+  cacheComponents: true,
   poweredByHeader: false,
   reactStrictMode: true,
   // Server source maps were 77 MB of every deployment's ~140 MB of server output (Vercel deployment storage, owner

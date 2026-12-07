@@ -1,8 +1,6 @@
 import { NextResponse } from "next/server";
 import { openHandoff } from "@/lib/auth/move";
 
-export const dynamic = "force-dynamic";
-
 /** About a year, like Supabase's own session cookie: the session inside still expires and refreshes as usual. */
 const COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
 

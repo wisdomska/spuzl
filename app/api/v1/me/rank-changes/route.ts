@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { ApiError, handle, ok, requirePlayer } from "@/lib/api/server";
 
-export const dynamic = "force-dynamic";
-
 const Q = z.object({ match: z.string().uuid(), set: z.coerce.number().int().min(0).max(10_000) });
 
 /**

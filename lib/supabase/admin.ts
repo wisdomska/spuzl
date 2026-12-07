@@ -11,6 +11,12 @@ let admin: SupabaseClient | null = null;
 export function supabaseAdmin(): SupabaseClient {
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set");
-  admin ??= createClient(SUPABASE_URL, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  admin ??= createClient(SUPABASE_URL, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    // Never through Next's fetch cache. Under Cache Components a fetch inside a `use cache` scope is cached on its own
+    // (15 minutes, untagged), so an admin change that rebuilds a cached page (lib/seo/revalidate) could rebuild it
+    // from the old rows and keep that for a day. The cached scope around the read is the one cache.
+    global: { fetch: (input, init) => fetch(input, { ...init, cache: "no-store" }) },
+  });
   return admin;
 }

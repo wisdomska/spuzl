@@ -1,4 +1,5 @@
-import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query";
+import { QueryClient, dehydrate } from "@tanstack/react-query";
+import { HydrateNow } from "@/components/shell/HydrateNow";
 import { HomeScreen } from "@/components/home/HomeScreen";
 import { requirePlayerPage } from "@/lib/auth/gate";
 import { loadMe, loadToday } from "@/lib/server/player-data";
@@ -26,8 +27,11 @@ export default async function Home() {
   qc.setQueryData(["today"], today);
   if (five) qc.setQueryData(["daily-five"], five);
   return (
-    <HydrationBoundary state={dehydrate(qc)}>
+    // HydrateNow, not HydrationBoundary: under Cache Components the app shell (prerendered apart from this page) may
+    // already hold these queries in the browser, and HydrationBoundary would then fill them only after the first
+    // render, a different first frame from the server's (React error #418).
+    <HydrateNow state={dehydrate(qc)}>
       <HomeScreen />
-    </HydrationBoundary>
+    </HydrateNow>
   );
 }

@@ -23,7 +23,9 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
   const w = viewport.width;
 
   test(`signed out: send feedback from /contact (${name})`, async ({ browser }) => {
-    const ctx = await browser.newContext({ viewport });
+    // Its own client address, so its own rate-limit bucket (5 an hour): back-to-back suite runs never share one.
+    const ip = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+    const ctx = await browser.newContext({ viewport, extraHTTPHeaders: { "x-forwarded-for": ip } });
     const page = await ctx.newPage();
     await page.goto("/contact");
     await expect(page.getByRole("heading", { level: 1, name: "Contact" })).toBeVisible();

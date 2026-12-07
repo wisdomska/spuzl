@@ -44,7 +44,7 @@ test("coming back to the Grid from a game never replays it", async ({ page }) =>
   await expect(page.locator(".open-splash")).toHaveCount(0, { timeout: 6000 });
   await page.locator('a[href="/library"]').first().click();
   await page.waitForURL(/\/library/);
-  await page.locator('a[href="/"]').first().click();
+  await page.locator('a[href="/"]:visible').first().click();
   await page.waitForURL((u) => u.pathname === "/");
   await page.waitForTimeout(400);
   expect(await page.locator(".open-splash main").count()).toBe(0);

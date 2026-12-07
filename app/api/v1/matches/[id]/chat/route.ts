@@ -2,8 +2,6 @@ import { z } from "zod";
 import { body, handle, ok, rateLimit, requirePlayer } from "@/lib/api/server";
 import { listChat, postChat } from "@/lib/multiplayer/server/chat";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/matches/:id/chat?after=<id>: the room's chat since a message, and whether typing is allowed. */
 export const GET = handle(async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
   const { id } = await ctx.params;

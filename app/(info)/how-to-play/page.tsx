@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { Metadata } from "next";
 import { FaqAccordion } from "@/components/seo/FaqAccordion";
 import Link from "next/link";
@@ -18,6 +19,8 @@ import { breadcrumbs, faqPage, graph } from "@/lib/seo/jsonld";
 
 /** The description counts the games that are On (Games page state); rebuilt with the page. */
 export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
+  cacheLife("days");
   return publicMetadata({ path: "/how-to-play", ...seoMeta.howToPlayFor(publicCounts(await servedGameSwitch()).games) });
 }
 
@@ -27,10 +30,11 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 // Copy for owner review before launch.
 export default async function HowToPlay() {
+  "use cache";
+  cacheLife("days");
   const copy = await servedCopy();
   const lab = await servedGameSwitch();
   const counts = publicCounts(lab);

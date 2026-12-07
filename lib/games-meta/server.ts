@@ -1,4 +1,6 @@
 import "server-only";
+import { connection } from "next/server";
+import { unstable_rethrow } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { GAME_BY_ID, type GameMeta } from "@/lib/catalog";
@@ -55,6 +57,17 @@ const TTL_MS = Number(process.env.SETTINGS_CACHE_MS ?? (process.env.NODE_ENV ===
 
 /** `fresh` skips this instance's cache (static pages rebuilt after an admin change, R4-10). */
 export async function loadGamesMeta(opts: { fresh?: boolean } = {}): Promise<Record<string, GameMetaRow>> {
+  // The meta changes at runtime (admin Library page): a per-request read (the tabbed screens' seed) is marked so, like
+  // getGameSettings. Without it, a prerender (Cache Components) reached the clock below whenever an earlier page had
+  // warmed this instance's cache. `fresh` reads (servedCopy) run inside the public pages' "use cache", where
+  // connection() is not allowed and the cached page is the point: they skip both the mark and this instance's cache.
+  if (!opts.fresh) {
+    try {
+      await connection();
+    } catch (e) {
+      unstable_rethrow(e);
+    }
+  }
   if (!opts.fresh && cache && Date.now() - cache.at < TTL_MS) return cache.value;
   try {
     const value = mergeMeta(await selectMetaRows(supabaseAdmin()));

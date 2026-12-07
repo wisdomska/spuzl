@@ -6,8 +6,6 @@ import { effectiveBand } from "@/lib/age";
 import { CREW_MAX, memberWeekXp } from "@/lib/social/crews";
 import { isoWeek, msToLeagueReset, weekStartOf } from "@/lib/leagues";
 
-export const dynamic = "force-dynamic";
-
 /** GET /api/v1/crews/:id: crew page, this week's crew clash and the members' carry (week XP). */
 export const GET = handle(async (_req: Request, ctx: RouteContext<"/api/v1/crews/[id]">) => {
   const { id } = await ctx.params;

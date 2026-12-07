@@ -5,8 +5,6 @@ import { loadWeeklyRecap, recapOptions } from "@/lib/recap/weekly.server";
 import { recapCard, recapShareText, recapStats, RECAP_CARD_SIZE } from "@/lib/share/recap-card";
 import { signRecapToken } from "@/lib/share/recap-token";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/me/weekly-recap: the signed-in player's recap of last GMT week (R3-10), computed from existing rows
  * (nothing is stored), with the signed share card link and spoiler-free share text. `recap` is null when the player

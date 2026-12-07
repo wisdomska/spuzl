@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TopicView } from "@/components/seo/TopicView";
@@ -11,16 +12,16 @@ import { TOPIC_SLUGS, topicPage } from "@/lib/seo/topics";
  * A list with no game left is a 404; unknown slugs are a real 404. Rebuilt at most daily, and at once after an admin
  * changes a game's state or copy (lib/seo/revalidate).
  */
-export const dynamicParams = false;
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 export function generateStaticParams() {
   return TOPIC_SLUGS.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/topics/[slug]">): Promise<Metadata> {
+  "use cache";
+  cacheLife("days");
   const { slug } = await params;
   const p = topicPage(slug, await servedGameSwitch());
   if (!p || p.kind !== "topic") return {};
@@ -28,6 +29,8 @@ export async function generateMetadata({ params }: PageProps<"/topics/[slug]">):
 }
 
 export default async function TopicListPage({ params }: PageProps<"/topics/[slug]">) {
+  "use cache";
+  cacheLife("days");
   const { slug } = await params;
   const lab = await servedGameSwitch();
   const p = topicPage(slug, lab);

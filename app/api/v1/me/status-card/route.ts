@@ -5,8 +5,6 @@ import { loadStatusCard } from "@/lib/share/status";
 import { statusShareText } from "@/lib/share/text";
 import { STATUS_CARD_SIZE } from "@/lib/share/card-model";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/me/status-card: the signed-in player's status card link and share text (Me, "Share my status").
  * 404 while the admin setting "features.statusCards" is off. The text comes from the same model as the image,

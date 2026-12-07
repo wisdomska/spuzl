@@ -6,8 +6,6 @@ import { currentUser } from "@/lib/supabase/server";
 import { codeParam } from "@/lib/multiplayer/server/params";
 import { setTvOpen, tvView } from "@/lib/multiplayer/server/tv";
 
-export const dynamic = "force-dynamic";
-
 /**
  * GET /api/v1/rooms/:code/tv: the room as the big-screen view shows it (nicknames, progress, places and points;
  * no chat, puzzle, city, level or rating). No player profile needed: a TV or projector joins by code.

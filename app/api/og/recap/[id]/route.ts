@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hasSupabase } from "@/lib/supabase/env";
 import { getGameSettings } from "@/lib/game-settings/server";
@@ -11,6 +12,8 @@ import { loadRecapCard } from "@/lib/recap/weekly.server";
  * gets from /api/v1/me/weekly-recap. 404 while the admin setting "weeklyRecap.enabled" is off.
  */
 export async function GET(req: Request, ctx: RouteContext<"/api/og/recap/[id]">): Promise<Response> {
+  // Made per request, as before Cache Components.
+  await connection();
   const { id } = await ctx.params;
   if (!hasSupabase()) return notFoundImage();
   try {

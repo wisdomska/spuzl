@@ -66,7 +66,7 @@ test("content editor overrides Dusk's rule and card copy; the game shell and wor
   const pub = await (await page.request.get("/api/v1/games/meta")).json();
   expect(pub.dusk).toMatchObject({ rule: RULE, blurb: "Light and dark, side by side." });
   await page.goto("/dev/board/dusk?seed=r2-admin&d=easy");
-  await expect(page.locator("[data-shell-rule]")).toHaveText(RULE, { timeout: 15_000 });
+  await expect(page.locator("[data-shell-rule]:visible")).toHaveText(RULE, { timeout: 15_000 });
 
   // Use default puts the catalog's copy back.
   await page.goto("/admin/library");

@@ -162,6 +162,9 @@ describe("api: game state from the Games page", () => {
     expect(await notFound(`/play/${GAME}?mode=free`)).toBe(false);
     const pub = await fetch(`${BASE}/api/v1/settings/game`).then((r) => r.json());
     expect([...pub["games.testing"], ...pub["games.off"]]).not.toContain(GAME);
+    // The cached public pages are rebuilt from the new state, not an old read (lib/supabase/admin: no fetch cache).
+    expect(await fetch(`${BASE}/sitemap.xml`).then((r) => r.text())).toContain(`/games/${GAME}<`);
+    expect(await fetch(`${BASE}/llms.txt`).then((r) => r.text())).toContain(`/games/${GAME})`);
   });
 
   it("Duels and Parties switch: kept out of the pickers and rooms, still playable alone", async () => {

@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query";
+import { QueryClient, dehydrate } from "@tanstack/react-query";
+import { HydrateNow } from "@/components/shell/HydrateNow";
 import { DailyFiveScreen } from "@/components/daily-five/DailyFiveScreen";
 import { requirePlayerPage } from "@/lib/auth/gate";
 import { loadMe } from "@/lib/server/player-data";
 import { loadDailyFive } from "@/lib/daily-five/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { dailyFiveCopy as T } from "@/lib/copy/daily-five";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { title: T.pageTitle, description: T.pageIntro };
 
@@ -24,8 +23,8 @@ export default async function DailyFive() {
   qc.setQueryData(["me"], me);
   if (five) qc.setQueryData(["daily-five"], five);
   return (
-    <HydrationBoundary state={dehydrate(qc)}>
+    <HydrateNow state={dehydrate(qc)}>
       <DailyFiveScreen />
-    </HydrationBoundary>
+    </HydrateNow>
   );
 }

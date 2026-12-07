@@ -4,8 +4,6 @@ import { ApiError, handle, ok, requirePlayer, todayGmt } from "@/lib/api/server"
 import { LAUNCH_DATE } from "@/lib/format";
 import { archiveAccess } from "@/lib/meta";
 
-export const dynamic = "force-dynamic";
-
 const Query = z.object({ game: z.string().min(1).max(32), month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/) });
 
 /**

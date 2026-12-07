@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hasSupabase } from "@/lib/supabase/env";
@@ -12,6 +13,8 @@ import { notFoundImage, parseCardQuery, renderCard } from "./render";
  */
 export function cardRoute(load: (admin: SupabaseClient, id: string, url: URL) => Promise<CardModel | null>) {
   return async (req: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> => {
+    // Made per request, as before Cache Components (a card changes when its result does).
+    await connection();
     const { id } = await ctx.params;
     if (!hasSupabase()) return notFoundImage();
     try {

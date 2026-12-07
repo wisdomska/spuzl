@@ -34,7 +34,7 @@ test.describe("board room on a 375 × 667 phone", () => {
       // Let the height fit settle (it steps on layout and resize observations).
       await page.waitForTimeout(400);
       const box = (await grid.boundingBox())!;
-      const rule = page.locator("[data-shell-rule]");
+      const rule = page.locator("[data-shell-rule]:visible");
       const above = (await rule.count()) ? (await rule.boundingBox())! : (await page.locator("header").first().boundingBox())!;
       expect(box.y - (above.y + above.height), "gap above the board").toBeLessThan(12);
       expect(box.y, "board top").toBeLessThan(OLD_BOARD_TOP);

@@ -1,11 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { MERGED_WORLDS, isLiveWorld, type WorldId } from "@/lib/catalog";
+import { GAMES, MERGED_WORLDS, isLiveWorld, type WorldId } from "@/lib/catalog";
+import { GUIDE_SLUGS, TOPIC_SLUGS } from "@/lib/seo/slugs";
 import { ADMIN_COOKIE } from "@/lib/admin/session";
 import { hasSessionCookie, isDocumentRequest } from "@/lib/auth/session-cookie";
 import { indexNowKeyResponse } from "@/lib/seo/indexnow";
 import { MOVED_FROM_HOSTS, PRODUCTION_ORIGIN } from "@/lib/seo/site";
 import { hostOf, movingCookies, sealHandoff } from "@/lib/auth/move";
+
+/** The slugs each public list page is built for (the pages' generateStaticParams); anything else is a 404. */
+const PUBLIC_SLUGS = {
+  games: new Set(GAMES.map((g) => g.id)),
+  guides: new Set<string>(GUIDE_SLUGS),
+  topics: new Set<string>(TOPIC_SLUGS),
+};
 
 /** A path no route matches: rewriting to it renders the not-found page with a real 404 status. */
 const NOT_FOUND_PATH = "/__not-found";
@@ -26,6 +34,11 @@ export async function proxy(request: NextRequest) {
   // Unknown and emptied worlds (/world/puzzles, /world/number) answer a real 404 here: the world page streams (it has
   // a loading screen), so its own notFound() could only send a 200 with a noindex tag, a "soft 404" to crawlers.
   if (world && !isLiveWorld(world)) return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
+  // Public pages built for a known list (generateStaticParams): an address outside it is a real 404 here. Under Cache
+  // Components the page itself would stream the loading screen first and answer 200 with "not found" (a soft 404).
+  const listed = /^\/(games|guides|topics)\/([^/]+)\/?$/.exec(path);
+  if (listed && !PUBLIC_SLUGS[listed[1] as keyof typeof PUBLIC_SLUGS].has(listed[2]))
+    return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url));
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let response = NextResponse.next({ request });

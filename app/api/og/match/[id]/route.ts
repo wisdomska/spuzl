@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { cardRoute } from "@/lib/og/route";
 import { notFoundImage, parseCardQuery, renderDuelCard } from "@/lib/og/render";
 import { duelShare, matchCard } from "@/lib/share/cards";
@@ -11,6 +12,8 @@ import { hasSupabase } from "@/lib/supabase/env";
 const party = cardRoute((admin, id, url) => matchCard(admin, id, url.searchParams.get("p")));
 
 export async function GET(req: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
+  // Made per request, as before Cache Components.
+  await connection();
   const { id } = await ctx.params;
   if (!hasSupabase()) return notFoundImage();
   try {

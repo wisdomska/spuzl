@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hasSupabase } from "@/lib/supabase/env";
 import { getGameSettings } from "@/lib/game-settings/server";
@@ -11,6 +12,8 @@ import { loadStatusCard } from "@/lib/share/status";
  * player gets from /api/v1/me/status-card. 404 while the admin setting "features.statusCards" is off.
  */
 export async function GET(req: Request, ctx: RouteContext<"/api/og/status/[id]">): Promise<Response> {
+  // Made per request, as before Cache Components.
+  await connection();
   const { id } = await ctx.params;
   if (!hasSupabase()) return notFoundImage();
   try {

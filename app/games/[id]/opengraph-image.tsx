@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import { GAMES } from "@/lib/catalog";
 import { gamesCopy } from "@/lib/copy/seo";
 import { publicGame } from "@/lib/seo/games";
@@ -13,7 +14,6 @@ export const contentType = "image/png";
 /** R4-10: the rule on the card is the admin's (Library page); rebuilt at most daily or at once after a copy change. */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));
@@ -21,8 +21,15 @@ export function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const pg = publicGame(id, await servedGameSwitch());
-  if (!pg) return notFoundImage();
-  const g = (await servedCopy())(pg);
+  const g = await cardGame(id);
+  if (!g) return notFoundImage();
   return renderSeoCard(<GameSeoCard game={g} label={{ play: gamesCopy.cta(g.name), free: gamesCopy.ogFoot }} />);
+}
+
+/** The game as the card shows it, kept a day (Cache Components); an admin change rebuilds it at once. */
+async function cardGame(id: string) {
+  "use cache";
+  cacheLife("days");
+  const pg = publicGame(id, await servedGameSwitch());
+  return pg ? (await servedCopy())(pg) : null;
 }

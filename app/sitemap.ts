@@ -1,3 +1,4 @@
+import { cacheLife } from "next/cache";
 import type { MetadataRoute } from "next";
 import { sitemapEntries } from "@/lib/seo/sitemap";
 import { servedGameSwitch } from "@/lib/game-settings/server";
@@ -8,8 +9,9 @@ import { servedGameSwitch } from "@/lib/game-settings/server";
  */
 // Rebuilt at once when an admin changes a game (lib/seo/revalidate); otherwise once a day, which keeps
 // server CPU low (owner request 2026-12-07). Was hourly.
-export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  "use cache";
+  cacheLife("days");
   return sitemapEntries(await servedGameSwitch());
 }
