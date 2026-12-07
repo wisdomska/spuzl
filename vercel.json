@@ -3,8 +3,8 @@
   "regions": ["lhr1"],
   "git": {
     "deploymentEnabled": {
-      "feat/core-engine": false,
-      "dependabot/**": false
+      "**": false,
+      "main": true
     }
   }
 }
