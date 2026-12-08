@@ -4,9 +4,9 @@ import { uniq } from "../api/helpers";
 
 /**
  * R4-04: first-run gates (lib/auth/gate.ts), invite links (/i/<code>) and the /daily deep link go straight to the
- * age step (/welcome/play), not the /intro logo animation, and still come back where the visitor was going. A
- * returning player whose session ended gets "Played before? Sign in" there (the "Ready to play?" choice was
- * skipped). Needs the app with a database (the lead runs it).
+ * age step (/welcome/play), not the /intro logo animation, and still come back where the visitor was going. The age
+ * step always offers "Played before? Sign in". A returning player or the installed app gets the sign-in screen
+ * instead (tests/e2e/app-sign-in.spec.ts). Needs the app with a database (the lead runs it).
  */
 
 const born = (page: import("@playwright/test").Page) => page.getByRole("heading", { name: /When were you born\?/ });
@@ -44,8 +44,9 @@ test("an invite link's Let's go opens the age step, with a way to sign in", asyn
   await page.screenshot({ path: "docs/qa/screens/r4/r4-04-signin-choice-375.png" });
 });
 
-test("the landing's Play now keeps its age step without the sign-in line (R2-08)", async ({ page }) => {
+test("the landing's Play now opens the age step, with a way to sign in too (owner, 8 Dec 2026)", async ({ page }) => {
   await page.goto("/welcome/play");
   await expect(born(page)).toBeVisible();
-  await expect(page.getByRole("button", { name: "Played before? Sign in" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Played before? Sign in" }).click();
+  await expect(page.getByRole("button", { name: "Sign in with email" })).toBeVisible();
 });

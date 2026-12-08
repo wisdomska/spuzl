@@ -62,6 +62,8 @@ import { GAME_BY_ID, openGame } from "@/lib/catalog";
 import { track } from "@/lib/analytics/track";
 import { useGameCopy } from "@/lib/games-meta/client";
 import { storyCopy } from "@/lib/copy/share";
+import { isStandalone } from "@/lib/pwa/install";
+import { signInHref } from "@/lib/pwa/app-cookie";
 
 /** five: a Daily Five game (R2-05), played as today's shared Daily; it ends back on the Daily Five, not free play. */
 type Mode = "daily" | "free" | "archive" | "level" | "five";
@@ -126,7 +128,11 @@ export function PlayScreen({
 
   // No profile yet: first run goes through onboarding (the age step, R4-04), then back to this game (R4-03).
   useEffect(() => {
-    if (me.isSuccess && me.data === null) router.replace(`/welcome/play?return=${encodeURIComponent(gameReturn(meta.id))}` as never);
+    // In the installed app it is the sign-in screen instead: an app never opens on "make an account".
+    if (me.isSuccess && me.data === null)
+      router.replace(
+        (isStandalone() ? signInHref(gameReturn(meta.id)) : `/welcome/play?return=${encodeURIComponent(gameReturn(meta.id))}`) as never,
+      );
   }, [me.isSuccess, me.data, router, meta.id]);
 
   // Back goes to the world page in code, so have its loading screen ready, once this board is up and the network
