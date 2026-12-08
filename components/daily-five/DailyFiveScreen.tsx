@@ -19,6 +19,8 @@ import { formatClock, formatCountdown } from "@/lib/format";
 import { track } from "@/lib/analytics/track";
 import { PLAY_NAV } from "@/lib/analytics/play-nav";
 import { FiveRing } from "./FiveRing";
+import { isStandalone } from "@/lib/pwa/install";
+import { signInHref } from "@/lib/pwa/app-cookie";
 
 const STATE_ICON: Record<FiveGame["state"], string> = {
   new: "play",
@@ -42,7 +44,8 @@ export function DailyFiveScreen() {
   // No profile yet (a friend's link on a new phone): onboarding first, then straight back here.
   useEffect(() => {
     // R4-04: straight to the age step, no logo intro.
-    if (me.isSuccess && me.data === null) router.replace("/welcome/play?return=daily");
+    // In the installed app, the sign-in screen instead (an app never opens on "make an account").
+    if (me.isSuccess && me.data === null) router.replace((isStandalone() ? signInHref("daily") : "/welcome/play?return=daily") as never);
   }, [me.isSuccess, me.data, router]);
 
   const v = q.data;

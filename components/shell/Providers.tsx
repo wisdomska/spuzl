@@ -19,6 +19,8 @@ import { Inbox } from "./Inbox";
 import { TapSkeleton } from "./TapSkeleton";
 import { ShieldThanks } from "@/components/meta/ShieldThanks";
 import { PromptHost } from "./PromptQueue";
+import { isStandalone } from "@/lib/pwa/install";
+import { markInstalledApp } from "@/lib/pwa/app-cookie";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(
@@ -48,6 +50,11 @@ export function Providers({ children }: { children: ReactNode }) {
   useEffect(() => {
     hydrate();
   }, [hydrate]);
+
+  // The installed app tells the server so on every launch: signed out, it opens on sign-in (lib/auth/gate.ts).
+  useEffect(() => {
+    if (isStandalone()) markInstalledApp();
+  }, []);
 
   useEffect(() => {
     configure({

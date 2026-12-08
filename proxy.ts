@@ -4,6 +4,7 @@ import { GAMES, MERGED_WORLDS, isLiveWorld, type WorldId } from "@/lib/catalog";
 import { GUIDE_SLUGS, TOPIC_SLUGS } from "@/lib/seo/slugs";
 import { ADMIN_COOKIE } from "@/lib/admin/session";
 import { hasSessionCookie, isDocumentRequest } from "@/lib/auth/session-cookie";
+import { SIGN_IN_HREF } from "@/lib/landing-links";
 import { indexNowKeyResponse } from "@/lib/seo/indexnow";
 import { MOVED_FROM_HOSTS, PRODUCTION_ORIGIN } from "@/lib/seo/site";
 import { hostOf, movingCookies, sealHandoff } from "@/lib/auth/move";
@@ -49,7 +50,12 @@ export async function proxy(request: NextRequest) {
   const adminSession = adminPath && request.cookies.getAll().some((c) => c.name.startsWith(ADMIN_COOKIE));
   // No session cookie (a first visit, a search or AI crawler): nothing to refresh, so no call to Supabase Auth.
   if (!hasSession && !adminSession) {
-    if (path === "/" && isDocumentRequest(request)) return landingPage(request);
+    if (path === "/" && isDocumentRequest(request)) {
+      // The installed app's start address (app/manifest.ts): an app opens on the app, so a visitor with no session
+      // goes straight to the sign-in screen, without loading the website's landing page first.
+      if (request.nextUrl.searchParams.get("source") === "pwa") return NextResponse.redirect(new URL(SIGN_IN_HREF, request.url));
+      return landingPage(request);
+    }
     return response;
   }
   const sb = createServerClient(url, key, {
